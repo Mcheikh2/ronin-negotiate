@@ -72,6 +72,33 @@ describe("BOA agents", () => {
     }
   });
 
+  it("with discounting, never agree below their discounted reservation value, and walk away when nothing beats it (review)", () => {
+    // Before the review fix, 108 of 117 agreements in this setting left a party below its
+    // reservation value after discounting (see VERIFICATION.md).
+    let agreements = 0;
+    let walkAways = 0;
+    for (let s = 0; s < 40; s++) {
+      const d = generateScenario(`disc-${s}`, { discount: 0.98, reservation: [0.2, 0.3] });
+      for (const [x, y] of [["boulware", "conceder"], ["boulware", "boulware"], ["bayesian", "tit-for-tat"]] as const) {
+        const r = runSession({ utilities: d.utilities, agents: [createAgent(x), createAgent(y)], deadlineRounds: 60, seed: s });
+        assert.notEqual(r.endedBy, "error", r.error?.message);
+        for (const e of r.trace) {
+          if (e.type !== "offer") continue;
+          const u = d.utilities[e.party]!;
+          assert.ok(u.realized(e.outcome as number, e.turn) >= u.reservation - 1e-12, `${x} vs ${y}, scenario ${s}: offer below the discounted reservation`);
+        }
+        if (r.endedBy === "agreement") {
+          agreements++;
+          r.utilities.forEach((v, p) => assert.ok(v >= d.utilities[p]!.reservation - 1e-12, `${x} vs ${y}, scenario ${s}: party ${p} agreed below its reservation`));
+        }
+        if (r.endedBy === "walk-away") walkAways++;
+      }
+    }
+    // Both endings occur in this setting (measured when the fix was written: 12 agreements and
+    // 108 walk-aways of 120 sessions), so the test exercises both paths.
+    assert.ok(agreements > 0 && walkAways > 0, `agreements ${agreements}, walk-aways ${walkAways}`);
+  });
+
   it("accept an offer worth at least their next bid (AC_next)", () => {
     const u0 = sc.utilities[0]!;
     const best = u0.sortedOutcomes()[0] as number;

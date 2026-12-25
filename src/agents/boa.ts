@@ -12,6 +12,12 @@
  * worth at least as much as the bid the agent was about to make. On its last turn before the
  * deadline the agent also accepts anything at or above its reservation value, since it will not get
  * another chance to accept.
+ *
+ * Discounting: every comparison uses the utility an agreement would really bring, u · δ^τ for an
+ * offer made at turn τ. The agent never proposes or accepts anything worth less than its
+ * reservation value after discounting, and walks away once no outcome can beat it. With δ = 1 (the
+ * default, and every experiment) this changes nothing. Added in review: before, agents ignored δ
+ * and most agreements in discounted domains left a party below its reservation value.
  */
 import type { Outcome } from "../domain.ts";
 import type { Agent, AgentContext, Action, ObservedAction, TurnState } from "../protocol.ts";
@@ -120,15 +126,25 @@ export function createBoaAgent(options: BoaOptions): BoaAgent {
     },
     act(state: TurnState): Action {
       if (!ctx) throw new Error("act() before init()");
-      const target = options.bidding.target(state);
+      const utility = ctx.utility;
+      const reservation = utility.reservation;
+      // What a proposal made now is worth per unit of utility if it is accepted: δ^turn (1 without discounting).
+      const factor = utility.discount === 1 ? 1 : Math.pow(utility.discount, state.turn);
+      // The undiscounted utility a proposal made now needs in order to beat no agreement.
+      const needed = reservation / factor;
+      let target = options.bidding.target(state);
+      if (target < needed) target = needed;
       lastTarget = target;
-      const bid = selectBid(target);
+      const bid = needed > utility.max ? null : selectBid(target);
       if (state.currentOffer !== null) {
-        const offered = table[state.currentOffer] as number;
-        const reservation = ctx.utility.reservation;
-        if (offered >= reservation && offered >= (table[bid] as number)) return { type: "accept" };
-        if (state.lastTurnForParty && offered >= reservation) return { type: "accept" };
+        const offered = utility.realized(state.currentOffer, state.currentOfferTurn ?? state.turn);
+        if (offered >= reservation) {
+          if (bid === null || offered >= (table[bid] as number) * factor) return { type: "accept" };
+          if (state.lastTurnForParty) return { type: "accept" };
+        }
       }
+      // No outcome proposed from now on can be worth the reservation value: leave.
+      if (bid === null) return { type: "end" };
       return { type: "offer", outcome: bid };
     },
   };
