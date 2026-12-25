@@ -33,13 +33,17 @@ export interface Scale {
 export const px = (s: Scale, v: number): number => s.box.x + ((v - s.x0) / (s.x1 - s.x0)) * s.box.w;
 export const py = (s: Scale, v: number): number => s.box.y + s.box.h - ((v - s.y0) / (s.y1 - s.y0)) * s.box.h;
 
-/** Sizes a canvas for the device pixel ratio and returns a context drawing in CSS pixels. */
+/**
+ * Sizes a canvas for the device pixel ratio and returns a context drawing in CSS pixels. Only the
+ * CSS width is set: the stylesheet's `height: auto` keeps the aspect ratio when `max-width: 100%`
+ * narrows a figure on a small screen (an inline height squashed the plots below about 650 px; found
+ * in review).
+ */
 export function prepare(canvas: HTMLCanvasElement, width: number, height: number): CanvasRenderingContext2D {
   const ratio = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
   canvas.width = Math.round(width * ratio);
   canvas.height = Math.round(height * ratio);
   canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("this browser has no 2D canvas");
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
