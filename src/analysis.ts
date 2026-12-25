@@ -46,10 +46,12 @@ export function dominates(a: readonly number[], b: readonly number[]): boolean {
  * Candidates are visited in decreasing order of the utility sum: any outcome that strictly
  * dominates another has a larger sum, so it is visited first, and each candidate only has to be
  * compared with the frontier found so far. Outcomes with identical utility vectors are all kept.
+ * Two parties take an exact O(N log N) sweep instead (see paretoFrontier2).
  */
 export function paretoFrontier(tables: readonly Float64Array[]): Outcome[] {
   const n = tables.length;
   if (n === 0) throw new RangeError("paretoFrontier needs at least one utility table");
+  if (n === 2) return paretoFrontier2(tables[0] as Float64Array, tables[1] as Float64Array);
   const size = (tables[0] as Float64Array).length;
   const sums = new Float64Array(size);
   for (const t of tables) for (let o = 0; o < size; o++) sums[o] = (sums[o] as number) + (t[o] as number);
@@ -77,12 +79,38 @@ export function paretoFrontier(tables: readonly Float64Array[]): Outcome[] {
     }
   }
   // Rounding in the sums can, in rare ties, admit a point before its dominator: clean up.
-  const keep = frontier.filter((_, i) => !points.some((q, j) => j !== i && dominates(q, points[i] as number[])));
-  if (n === 2) {
-    const t0 = tables[0] as Float64Array;
-    const t1 = tables[1] as Float64Array;
-    keep.sort((a, b) => (t0[a] as number) - (t0[b] as number) || (t1[b] as number) - (t1[a] as number) || a - b);
+  return frontier.filter((_, i) => !points.some((q, j) => j !== i && dominates(q, points[i] as number[])));
+}
+
+/**
+ * The two-party frontier in one sweep, O(N log N). Outcomes are sorted by the first party's utility
+ * (descending), ties by the second's (descending). An outcome is Pareto-optimal exactly when its
+ * second utility is the highest in its group of equal first utilities and strictly higher than every
+ * second utility in the groups before it. It compares utilities only (no sums, so no rounding). The
+ * general algorithm above is quadratic when most outcomes are Pareto-optimal: about 3 s for the demo's
+ * constant-sum domains of 18,750 outcomes (found in review). Same set of outcomes, sorted by the first
+ * party's utility ascending (ties: the second party's descending, then the outcome index).
+ */
+function paretoFrontier2(t0: Float64Array, t1: Float64Array): Outcome[] {
+  const size = t0.length;
+  const order = new Uint32Array(size);
+  for (let o = 0; o < size; o++) order[o] = o;
+  order.sort((a, b) => (t0[b] as number) - (t0[a] as number) || (t1[b] as number) - (t1[a] as number) || a - b);
+  const keep: Outcome[] = [];
+  let bestBefore = -Infinity;
+  let r = 0;
+  while (r < size) {
+    const u0 = t0[order[r] as number] as number;
+    const top = t1[order[r] as number] as number;
+    let end = r + 1;
+    while (end < size && (t0[order[end] as number] as number) === u0) end++;
+    if (top > bestBefore) {
+      for (let j = r; j < end && (t1[order[j] as number] as number) === top; j++) keep.push(order[j] as number);
+      bestBefore = top;
+    }
+    r = end;
   }
+  keep.sort((a, b) => (t0[a] as number) - (t0[b] as number) || (t1[b] as number) - (t1[a] as number) || a - b);
   return keep;
 }
 

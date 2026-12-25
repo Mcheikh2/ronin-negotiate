@@ -147,6 +147,22 @@ describe("analysis", () => {
     });
   }
 
+  it("finds the two-party frontier with ties, duplicates and coarse utilities like a brute-force check (review)", () => {
+    // Utilities on a coarse grid make many exact ties in either coordinate and many identical points.
+    const rng = createRng("ties");
+    for (let s = 0; s < 40; s++) {
+      const size = 1 + rng.int(300);
+      const steps = 1 + rng.int(6);
+      const t0 = Float64Array.from({ length: size }, () => rng.int(steps + 1) / steps);
+      const t1 = Float64Array.from({ length: size }, () => rng.int(steps + 1) / steps);
+      const fast = [...paretoFrontier([t0, t1])].sort((a, b) => a - b);
+      assert.deepEqual(fast, bruteFrontier([t0, t1]).sort((a, b) => a - b), `trial ${s}`);
+      // Sorted by the first party's utility ascending, as the demo's plot expects.
+      const sorted = paretoFrontier([t0, t1]);
+      for (let i = 1; i < sorted.length; i++) assert.ok((t0[sorted[i - 1]!] as number) <= (t0[sorted[i]!] as number));
+    }
+  });
+
   it("finds the Nash point and maximum welfare that a scan finds", () => {
     for (let s = 0; s < 20; s++) {
       const sc = generateScenario(deriveSeed("nash", s));
