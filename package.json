@@ -1,0 +1,52 @@
+{
+  "name": "ronin-negotiate",
+  "version": "0.1.0",
+  "description": "Multi-agent negotiation simulations without language models: stacked alternating offers, time-dependent, tit-for-tat and opponent-modelling agents, seeded tournaments and outcome-space analysis.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/lib/index.js",
+  "types": "./dist/lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "default": "./dist/lib/index.js"
+    }
+  },
+  "files": [
+    "dist/lib",
+    "dist/site",
+    "scripts/serve.ts",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [
+    "negotiation",
+    "automated-negotiation",
+    "multi-agent",
+    "game-theory",
+    "bargaining",
+    "alternating-offers",
+    "opponent-modelling",
+    "pareto",
+    "nash-bargaining"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.lib.json && tsc -p tsconfig.site.json && node scripts/build-site.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test --test-reporter=spec \"tests/*.test.ts\"",
+    "demo": "node scripts/serve.ts",
+    "experiments": "node experiments/run-all.ts",
+    "experiments:quick": "node experiments/run-all.ts --quick"
+  },
+  "devDependencies": {
+    "@fontsource/stix-two-text": "6.0.0",
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2"
+  }
+}
