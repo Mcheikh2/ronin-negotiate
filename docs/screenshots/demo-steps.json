@@ -1,0 +1,18 @@
+[
+  {"action": "wait-for", "selector": "html[data-ready=true]"},
+  {"action": "wait", "ms": 600},
+  {"action": "shot", "out": "docs/screenshots/01-demo-session.png"},
+  {"action": "eval", "js": "const s = document.getElementById('scrub'); s.value = '40'; s.dispatchEvent(new Event('input', { bubbles: true }));"},
+  {"action": "wait", "ms": 400},
+  {"action": "shot", "out": "docs/screenshots/02-demo-mid-replay.png"},
+  {"action": "eval", "js": "document.getElementById('dynamics').scrollIntoView()"},
+  {"action": "wait", "ms": 400},
+  {"action": "shot", "out": "docs/screenshots/03-demo-dynamics.png"},
+  {"action": "eval", "js": "window.scrollTo(0, 0); const f = document.getElementById('controls'); f.elements.namedItem('a').value = 'boulware'; f.elements.namedItem('b').value = 'tit-for-tat'; f.elements.namedItem('seed').value = '3'; f.elements.namedItem('rounds').value = '80'; const r = document.getElementById('rho'); r.value = '0.85'; r.dispatchEvent(new Event('input', { bubbles: true }));"},
+  {"action": "click", "selector": "#controls button[type=submit]"},
+  {"action": "wait", "ms": 900},
+  {"action": "shot", "out": "docs/screenshots/04-demo-boulware-vs-tit-for-tat.png"},
+  {"action": "eval", "js": "document.getElementById('results').scrollIntoView()"},
+  {"action": "wait", "ms": 500},
+  {"action": "shot", "out": "docs/screenshots/05-measured-results.png"}
+]

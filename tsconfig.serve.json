@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "scripts",
+    "outDir": "dist",
+    "declaration": false,
+    "sourceMap": false,
+    "lib": ["es2023"],
+    "types": ["node"]
+  },
+  "include": ["scripts/serve.ts", "scripts/server.ts"]
+}

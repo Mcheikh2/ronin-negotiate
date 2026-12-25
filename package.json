@@ -12,10 +12,14 @@
       "default": "./dist/lib/index.js"
     }
   },
+  "bin": {
+    "ronin-negotiate-demo": "./dist/serve.js"
+  },
   "files": [
     "dist/lib",
     "dist/site",
-    "scripts/serve.ts",
+    "dist/serve.js",
+    "dist/server.js",
     "README.md",
     "LICENSE",
     "NOTICE",
@@ -37,12 +41,13 @@
     "nash-bargaining"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.lib.json && tsc -p tsconfig.site.json && node scripts/build-site.ts",
+    "build": "tsc -p tsconfig.lib.json && tsc -p tsconfig.site.json && tsc -p tsconfig.serve.json && node scripts/build-site.ts",
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --test --test-reporter=spec \"tests/*.test.ts\"",
     "demo": "node scripts/serve.ts",
     "experiments": "node experiments/run-all.ts",
-    "experiments:quick": "node experiments/run-all.ts --quick"
+    "experiments:quick": "node experiments/run-all.ts --quick",
+    "start": "npm run build && npm run demo"
   },
   "devDependencies": {
     "@fontsource/stix-two-text": "6.0.0",

@@ -30,6 +30,7 @@ import {
   deriveSeed,
   measureSession,
   pairMatrix,
+  pearson,
   runSession,
   runTournament,
   stat,
@@ -224,13 +225,16 @@ const realSessions = (r: TournamentResult) => r.sessions.filter((s) => !s.seats.
 const edges = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.5];
 const e5Rows = edges.slice(0, -1).map((lo, b) => {
   const hi = edges[b + 1] as number;
-  const ids = new Set(e1.scenarios.filter((s) => s.opposition >= lo && s.opposition < hi).map((s) => s.index));
+  const inBin = e1.scenarios.filter((s) => s.opposition >= lo && s.opposition < hi);
+  const ids = new Set(inBin.map((s) => s.index));
   const ss = realSessions(e1).filter((s) => ids.has(s.scenario));
   const agreed = ss.filter((s) => s.metrics.agreement);
   return {
     label: hi > 1 ? `≥ ${lo.toFixed(1)}` : `${lo.toFixed(1)}–${hi.toFixed(1)}`,
     centre: hi > 1 ? lo + 0.05 : (lo + hi) / 2,
     scenarios: ids.size,
+    meanOutcomes: inBin.reduce((a, s) => a + s.outcomes, 0) / Math.max(1, inBin.length),
+    paretoShare: inBin.reduce((a, s) => a + s.frontier / s.outcomes, 0) / Math.max(1, inBin.length),
     sessions: ss.length,
     agreementRate: ss.length ? agreed.length / ss.length : Number.NaN,
     nashRatio: stat(ss.map((s) => s.metrics.nashRatio)),
@@ -239,7 +243,17 @@ const e5Rows = edges.slice(0, -1).map((lo, b) => {
   };
 }).filter((r) => r.scenarios > 0);
 const e1NoZopa = e1.scenarios.filter((s) => s.agreeable === 0).length;
-writeJson("e5-opposition.json", { source: "e1-tournament.json, sessions with the oracle excluded", rows: e5Rows, scenariosWithoutAgreeableOutcome: e1NoZopa });
+// Over the scenarios: is opposition driven by the conflict parameter or by the size of the domain?
+const e5Correlations = {
+  oppositionRho: pearson(e1.scenarios.map((s) => s.opposition), e1.scenarios.map((s) => s.rho)),
+  oppositionLogOutcomes: pearson(e1.scenarios.map((s) => s.opposition), e1.scenarios.map((s) => Math.log(s.outcomes))),
+};
+writeJson("e5-opposition.json", {
+  source: "e1-tournament.json, sessions with the oracle excluded",
+  rows: e5Rows,
+  scenariosWithoutAgreeableOutcome: e1NoZopa,
+  correlations: e5Correlations,
+});
 
 // ---------------------------------------------------------------- Figures
 const fig1 = "Figure 1. Mean utility of each strategy and of its opponents, two-party round robin (E1).";
@@ -330,11 +344,11 @@ blocks["e4-table"] = [
 ].join("\n");
 
 blocks["e5-table"] = [
-  `Scenarios of E1 by opposition (sessions with the oracle excluded). ${e1NoZopa} of ${P.scenarios} scenarios have no outcome that both parties prefer to no agreement.`,
+  `Scenarios of E1 by opposition (sessions with the oracle excluded). ${e1NoZopa} of ${P.scenarios} scenarios ${e1NoZopa === 1 ? "has" : "have"} no outcome that both parties prefer to no agreement. Over the ${P.scenarios} scenarios, Pearson r between opposition and the conflict parameter ρ is ${e5Correlations.oppositionRho.toFixed(2)}, and between opposition and the logarithm of the number of outcomes ${e5Correlations.oppositionLogOutcomes.toFixed(2)}.`,
   "",
-  "| Opposition | Scenarios | Sessions | Agreement | Nash ratio | Distance to Pareto | Round |",
-  "|---|---:|---:|---:|---:|---:|---:|",
-  ...e5Rows.map((r) => `| ${r.label} | ${r.scenarios} | ${r.sessions} | ${pct(r.agreementRate)} | ${pm(r.nashRatio)} | ${pm(r.paretoDistance, 4)} | ${pm(r.round, 1)} |`),
+  "| Opposition | Scenarios | Mean outcomes | Pareto-optimal share | Sessions | Agreement | Nash ratio | Distance to Pareto | Round |",
+  "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+  ...e5Rows.map((r) => `| ${r.label} | ${r.scenarios} | ${r.meanOutcomes.toFixed(0)} | ${pct(r.paretoShare)} | ${r.sessions} | ${pct(r.agreementRate)} | ${pm(r.nashRatio)} | ${pm(r.paretoDistance, 4)} | ${pm(r.round, 1)} |`),
 ].join("\n");
 
 blocks.digests = [

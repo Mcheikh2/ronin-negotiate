@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T17:05:57.885Z",
+ "date": "2026-12-25T17:11:38.488Z",
  "command": "npm run experiments",
  "quick": false,
  "seed": 20261225,
@@ -10,19 +10,19 @@
  "totalMemoryGB": 63,
  "timings": {
   "E1": {
-   "ms": 1889,
+   "ms": 1879,
    "sessions": 2940
   },
   "E2": {
-   "ms": 3529,
+   "ms": 3648,
    "sessions": 5760
   },
   "E3": {
-   "ms": 1002,
+   "ms": 1082,
    "sessions": 240
   },
   "E4": {
-   "ms": 7893,
+   "ms": 7578,
    "sessions": 2240
   }
  },
@@ -32,6 +32,6 @@
   "e2-models.json": "427a7d1fa94d427026d221b05eb098aafced4c30f3cc88f2a9918884589bacde",
   "e3-accuracy.json": "3e4abae77eeadb0cad43d0bf1ff7f227ca53e5c2dadbc9719560ea209f10c41a",
   "e4-multilateral.json": "fb1d620dd6353eb11c8960c73948fcf8e3ae4756275214940775e6a7d25a118a",
-  "e5-opposition.json": "a5ea18c64f9f3dcdbca126a836e5aa7a074b4dcf76b9df2de83646e7da0e18f0"
+  "e5-opposition.json": "f08684664f2b742a30d68696a49a75ed2ed10086ce418cba6c543e61417f5dd1"
  }
 }

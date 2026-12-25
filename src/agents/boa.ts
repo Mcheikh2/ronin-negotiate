@@ -10,8 +10,8 @@
  *
  * Acceptance: AC_next (Baarslag, Hindriks and Jonker, 2014): accept the offer on the table if it is
  * worth at least as much as the bid the agent was about to make. On its last turn before the
- * deadline the agent also accepts anything at or above its reservation value, since no counter-offer
- * could be answered in time.
+ * deadline the agent also accepts anything at or above its reservation value, since it will not get
+ * another chance to accept.
  */
 import type { Outcome } from "../domain.ts";
 import type { Agent, AgentContext, Action, ObservedAction, TurnState } from "../protocol.ts";

@@ -9,7 +9,7 @@ import type { AddressInfo } from "node:net";
 import path from "node:path";
 import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
-import { createStaticServer, HOST, resolveRequestPath } from "../scripts/serve.ts";
+import { createStaticServer, HOST, resolveRequestPath } from "../scripts/server.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const site = path.join(here, "fixtures", "site");

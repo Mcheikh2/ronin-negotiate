@@ -5,6 +5,8 @@
    "label": "0.0–0.1",
    "centre": 0.05,
    "scenarios": 7,
+   "meanOutcomes": 1123.7142857142858,
+   "paretoShare": 0.09272108843537415,
    "sessions": 252,
    "agreementRate": 1,
    "nashRatio": {
@@ -27,6 +29,8 @@
    "label": "0.1–0.2",
    "centre": 0.15000000000000002,
    "scenarios": 7,
+   "meanOutcomes": 389.2857142857143,
+   "paretoShare": 0.09263227513227514,
    "sessions": 252,
    "agreementRate": 1,
    "nashRatio": {
@@ -49,6 +53,8 @@
    "label": "0.2–0.3",
    "centre": 0.25,
    "scenarios": 10,
+   "meanOutcomes": 193.2,
+   "paretoShare": 0.09477513227513226,
    "sessions": 360,
    "agreementRate": 1,
    "nashRatio": {
@@ -71,6 +77,8 @@
    "label": "0.3–0.4",
    "centre": 0.35,
    "scenarios": 7,
+   "meanOutcomes": 1184.7142857142858,
+   "paretoShare": 0.16292948925601985,
    "sessions": 252,
    "agreementRate": 0.9801587301587301,
    "nashRatio": {
@@ -93,6 +101,8 @@
    "label": "0.4–0.5",
    "centre": 0.45,
    "scenarios": 7,
+   "meanOutcomes": 622.4285714285714,
+   "paretoShare": 0.1361768630354636,
    "sessions": 252,
    "agreementRate": 0.996031746031746,
    "nashRatio": {
@@ -115,6 +125,8 @@
    "label": "0.5–0.6",
    "centre": 0.55,
    "scenarios": 8,
+   "meanOutcomes": 265.875,
+   "paretoShare": 0.19081845238095238,
    "sessions": 288,
    "agreementRate": 0.9861111111111112,
    "nashRatio": {
@@ -137,6 +149,8 @@
    "label": "0.6–0.7",
    "centre": 0.6499999999999999,
    "scenarios": 10,
+   "meanOutcomes": 650,
+   "paretoShare": 0.4045027534823453,
    "sessions": 360,
    "agreementRate": 0.9833333333333333,
    "nashRatio": {
@@ -159,6 +173,8 @@
    "label": "0.7–0.8",
    "centre": 0.75,
    "scenarios": 2,
+   "meanOutcomes": 46,
+   "paretoShare": 0.675,
    "sessions": 72,
    "agreementRate": 0.9027777777777778,
    "nashRatio": {
@@ -181,6 +197,8 @@
    "label": "≥ 0.8",
    "centre": 0.8500000000000001,
    "scenarios": 2,
+   "meanOutcomes": 14.5,
+   "paretoShare": 1,
    "sessions": 72,
    "agreementRate": 0.5,
    "nashRatio": {
@@ -200,5 +218,9 @@
    }
   }
  ],
- "scenariosWithoutAgreeableOutcome": 1
+ "scenariosWithoutAgreeableOutcome": 1,
+ "correlations": {
+  "oppositionRho": 0.8339446920579576,
+  "oppositionLogOutcomes": -0.04892285844370699
+ }
 }
