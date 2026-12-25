@@ -14,8 +14,13 @@ studio folder that holds them.
 | `04-demo-boulware-vs-tit-for-tat.png` | After choosing Boulware against tit-for-tat, seed 3, 80 rounds and ρ = 0.85 in the form and pressing Negotiate: a high-conflict domain whose long frontier the offers follow; agreement in round 72. |
 | `05-measured-results.png` | The demo's "Measured results" section: Figure 1 of [RESULTS.md](../RESULTS.md) (mean utility of each strategy against its opponents', from E1) and the top of Figure 2, drawn from the measured data. |
 | `06-experiments-run.png` | `time npm run experiments`, the run whose numbers are in RESULTS.md (25.8 s of wall time). |
-| `07-tests-run.png` | The final `npm test` output saved in [tests/last-run.txt](../../tests/last-run.txt): 58 tests, 58 passed. |
+| `07-tests-run.png` | The final `npm test` output saved in [tests/last-run.txt](../../tests/last-run.txt): 62 tests, 62 passed (version 0.1.1, recaptured in the review). |
 | `08-swarm-example.png` | `node examples/swarm-arbitration.ts`, the resource arbitration example of [SWARM.md](../SWARM.md). |
+| `review-narrow-420.png` | Review capture of version 0.1.1: the default session on a 420 px wide screen; Figure 1 keeps its square shape (before 0.1.1 it was squashed sideways below about 650 px). |
+| `review-constant-sum.png` | Review capture of version 0.1.1: conflict ρ = 1 with 6 issues of up to 7 values, a constant-sum domain where all 18,750 outcomes are Pareto-optimal; agreement in round 52. Before 0.1.1 this domain took about 3 s to analyse and froze the page. |
+
+Screenshots 01 to 05 were captured again in the review, from a build with the review's code fixes
+(those of version 0.1.1) and the same steps, and came out byte-identical to the files here.
 
 ## How they were made
 
@@ -48,3 +53,10 @@ node "$RONIN_ROOT/tools/termshot.mjs" --out docs/screenshots/08-swarm-example.pn
 
 The capture of 06 re-runs every experiment, which rewrites `results/meta.json` and the timing
 table of RESULTS.md (the data files come out byte-identical).
+
+The review screenshots, with the demo running as for 01 to 05:
+
+```sh
+node "$RONIN_ROOT/tools/shot-web.mjs" --url "http://127.0.0.1:47390/" --out docs/screenshots/review-narrow-420.png --width 420 --height 900 --wait-for "html[data-ready=true]" --fail-on-error
+node "$RONIN_ROOT/tools/shot-web.mjs" --url "http://127.0.0.1:47390/#seed=7&issues=6&values=7&rho=1&rounds=60&a=bayesian&b=conceder" --out docs/screenshots/review-constant-sum.png --width 1440 --height 900 --wait-for "html[data-ready=true]" --fail-on-error
+```

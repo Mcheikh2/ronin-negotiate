@@ -6,6 +6,12 @@ the prose around them was written after reading the tables. Re-running the comma
 JavaScript engine reproduces the JSON files under `results/` byte for byte (their SHA-256 sums are at
 the end of this page); only `results/meta.json` (date, machine, timings) changes.
 
+An independent review on 2026-12-25 ran the experiments twice more: from a fresh clone of the
+builder's last commit, and at version 0.1.1 with the review's fixes (which change no session of
+these experiments, none of them discounted). Both runs wrote every data file and figure byte for
+byte as committed. They took 14.5 s and 15.3 s of wall time, against the 25.8 s of the timing
+table below, which is the builder's run (details in [VERIFICATION.md](../VERIFICATION.md)).
+
 ## Findings in short
 
 These hold for the generated domains, agents and settings described below, and nowhere else.
@@ -16,8 +22,9 @@ These hold for the generated domains, agents and settings described below, and n
    parties prefer to no agreement.
 2. **The opponent models make agreements more efficient, and the gain goes mostly to the
    opponent.** With paired comparisons, frequency and Bayesian models cut the distance to the Pareto
-   frontier by 0.005 to 0.008 at every band width, raise the opponent's utility by about 0.01 and do
-   not raise the learner's own utility measurably (E2).
+   frontier by 0.005 to 0.008 at every band width and raise the opponent's utility by about 0.01.
+   The learner's own utility rises by 0.003 at most, at the narrowest band (intervals just above
+   zero), and falls by up to 0.007 at the widest (E2).
 3. **Model accuracy depends on the opponent behaving as the model assumes.** Against a fast
    conceder the frequency model ends with a negative correlation (r = −0.21 ± 0.14 at the deadline);
    against an opponent that does not concede the Bayesian model, which assumes concession, degrades
@@ -170,8 +177,11 @@ paired differences against the random choice.
 **Reading.** The paired table is the one to read. At every band width the learned models bring
 agreements closer to the Pareto frontier (Δ distance −0.0046 to −0.0076, every interval below zero)
 and give the opponent more (Δ +0.007 to +0.012). The Nash ratio rises by 0.008 to 0.016; at band
-0.02 the intervals exclude zero (+0.016 ± 0.009 and +0.014 ± 0.009), at 0.05 and 0.1 they reach it. The learner's
-own utility does not rise measurably (Δ between −0.007 ± 0.007 and +0.003 ± 0.003). The oracle shows
+0.02 both intervals exclude zero (+0.016 ± 0.009 and +0.014 ± 0.009), at 0.05 both reach it, and at
+0.1 the frequency model's reaches it (+0.009 ± 0.012) while the Bayesian model's only just excludes
+it (+0.012 ± 0.011). The learner's own utility rises by +0.003 ± 0.003 at band 0.02, for both
+models, with intervals that only just exclude zero (and are too narrow, see the threats to
+validity); at 0.05 and 0.1 it does not rise (Δ −0.001 to −0.007). The oracle shows
 the most this choice rule can give with a perfect model: Δ Nash +0.023 to +0.029, Δ distance −0.0093
 to −0.0142. The frequency and Bayesian models capture roughly a third to two thirds of that.
 
@@ -303,7 +313,9 @@ one-period delay checks the discounting of the realised utilities.
   `Math.pow` and `Math.exp`, which can change individual sessions.
 - **No discounting in the tournaments.** With a deadline but no discount, delay is free until the
   last round, which favours late concession; Rubinstein's discounted setting is covered only by the
-  analytic test.
+  analytic test. The agents' concession curves ignore discount factors: since version 0.1.1 they
+  refuse any agreement worth less than their reservation value after discounting, so in discounted
+  domains they mostly walk away (108 of 120 sessions at δ = 0.98 in `tests/agents.test.ts`).
 
 ## Reproducibility
 

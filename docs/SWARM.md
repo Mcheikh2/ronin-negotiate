@@ -30,8 +30,10 @@ additive model cannot express.
 1. **Fallback first.** Each agent's reservation value is its utility under the operator's fixed
    fair-share rule, which is what Swarm does today. Agents in this library never offer or accept
    anything worth less than their reservation value (a test checks this for every pairing of the
-   seven strategies), so a negotiated allocation can only improve on the fixed rule for every agent,
-   and a failed negotiation costs nothing but the time it took.
+   seven strategies, and since 0.1.1 another checks it after discounting), so a negotiated
+   allocation can only improve on the fixed rule for every agent, and a failed negotiation costs
+   nothing but the time it took. If Swarm discounts delay, expect many walk-aways: the agents'
+   concession curves ignore the discount factor.
 2. **Deadline.** SAOP with a deadline of R rounds ends after at most R × n turns. No negotiation can
    hold up a run.
 3. **Deterministic replay.** A session is a pure function of the utility functions, the strategies,

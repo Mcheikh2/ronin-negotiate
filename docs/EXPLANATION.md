@@ -49,7 +49,9 @@ for two parties is Rubinstein's (1982) alternating offers with a deadline:
 last at 1. Agents are told whether the current turn is their last.
 
 An agent that throws or returns an invalid action ends the session with `endedBy: "error"` and the
-message is kept, so a tournament can report the failure instead of hiding it.
+message is kept, so a tournament can report the failure instead of hiding it. The protocol reads
+each action once, passes the other parties a frozen copy of it, and describes values it cannot print
+(a BigInt, a cyclic object, a getter that throws) instead of failing on them (since 0.1.1).
 
 ### The Rubinstein check
 
@@ -99,6 +101,15 @@ anything at or above its reservation value, because it will not get another chan
 No agent accepts or offers anything below its reservation value; a test checks this for all 49
 pairings of the seven strategies.
 
+With a discount factor δ < 1, an offer made at turn τ is worth u · δ^τ. Since 0.1.1 the agents
+compare offers by that realised value, demand at least r / δ^τ of undiscounted utility, and walk
+away once no offer of their own can reach r (they still accept an earlier offer on the table that
+does); a second test checks at δ = 0.98 that no agreement and no offer falls below the reservation
+value after discounting. The concession curves themselves ignore δ, so in discounted domains most
+sessions end with a walk-away (108 of 120 in that test). Before 0.1.1 the agents ignored δ
+entirely, and most discounted agreements left a party below its reservation value (found in
+review).
+
 ### Opponent models (`models/`)
 
 **Frequency model** (in the style of the HardHeaded agent, ANAC 2011; "frequency analysis" in
@@ -126,8 +137,10 @@ Domains are small enough (at most 100,000 outcomes by default) to enumerate, so 
 exact:
 
 - **Pareto frontier**: the outcomes no other outcome makes at least as good for everyone and better
-  for someone. Outcomes are sorted by the sum of utilities and each is checked against the frontier
-  found so far.
+  for someone. With two parties, outcomes are sorted by the first party's utility and one sweep
+  keeps those whose second utility beats every one before them, in O(N log N) time. With three or
+  more, outcomes are sorted by the sum of utilities and each is checked against the frontier found
+  so far, which is quadratic when most outcomes are Pareto-optimal.
 - **Nash bargaining solution** (Nash 1950): the outcome maximising Π_p (u_p − r_p) over the outcomes
   every party prefers to no agreement; the reservation values are the disagreement point.
 - **Maximum social welfare**: the outcome maximising Σ_p u_p.
@@ -183,6 +196,7 @@ The full experiment run plays 11,180 sessions in one thread. The recorded run, o
 25.8 s of wall time: 762 two-party sessions per second in E1, 1,020 in E2 and 166 three-party
 sessions per second in E4 (the generated table at the top of RESULTS.md). Earlier runs during
 development, on a less loaded machine, were about twice as fast; their tables are in the git
-history of RESULTS.md. The cost of a session is dominated by bid selection with a model (up to 512 candidate
-outcomes rated per bid) and by the Bayesian update (linear in the number of hypotheses, at most 720
-per factor).
+history of RESULTS.md. Two re-runs in the review took 14.5 s and 15.3 s
+([VERIFICATION.md](../VERIFICATION.md)). The cost of a session is dominated by bid selection with
+a model (up to 512 candidate outcomes rated per bid) and by the Bayesian update (linear in the
+number of hypotheses, at most 720 per factor).

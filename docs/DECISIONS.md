@@ -131,3 +131,42 @@ next to the font files.
 `examples/swarm-arbitration.ts` invents three agents, three resources and their preferences to show
 how the library could arbitrate shared resources (see [SWARM.md](SWARM.md)). It does not read or
 call any Ronin Swarm code, and its numbers say nothing about real swarm workloads.
+
+## D17. Agents judge offers by their discounted value (2026-12-25, review)
+
+Found in the independent review: the agents compared undiscounted utilities, so in a discounted
+domain most agreements left a party below its reservation value after discounting (108 of 117
+agreements at δ = 0.98, reservation values 0.2 to 0.3, 60 rounds), against the documented rule
+that no agent accepts anything below its reservation value. The smallest fix was taken: acceptance
+compares realised values (u · δ^τ), the bidding target is raised to at least r / δ^τ, and an agent
+that can no longer offer anything worth r walks away. The concession curves still ignore δ; a
+discount-aware concession is a research question, not a bug fix. Given up: agreements in discounted
+domains (108 of 120 test sessions now end with a walk-away). With δ = 1, the setting of every
+experiment, nothing changes, and the experiment data stayed byte-identical.
+
+## D18. The two-party Pareto frontier by one sweep (2026-12-25, review)
+
+The general frontier search compares every outcome with the frontier found so far, which is
+quadratic when most outcomes are Pareto-optimal: the demo's constant-sum domains (conflict 1, six
+issues, 18,750 outcomes) took about 3 s and froze the page. Two parties now take an O(N log N)
+sweep that compares utilities only, with the same outcomes in the same order (a test checks it
+against brute force with ties and duplicates; the experiment data stayed byte-identical). Three or
+more parties keep the general search, still quadratic in the worst case.
+
+## D19. The protocol reads an action once and never throws on what an agent hands it (2026-12-25, review)
+
+Found in the review: an agent that returned an action whose type was a BigInt, a cyclic object, an
+action with a getter that throws, or that threw an object without a prototype, crashed `runSession`
+instead of ending the session with `endedBy: "error"`; an outcome getter that changed between reads
+was validated as one value and recorded as another. The protocol now reads `type` and `outcome`
+once, describes any value with a printer that cannot throw, and gives observers a frozen copy.
+`stopAfterTurns` now rejects negative, fractional and non-numeric values instead of ignoring them.
+Agents remain trusted code: this hardens error reporting, it does not make a sandbox.
+
+## D20. A browser check of the demo outside `npm test` (2026-12-25, review)
+
+No test or capture drove the demo's Play animation, keyboard, Next seed button or narrow layouts.
+`tests/browser/demo-controls.mjs` drives them in Chrome through playwright-core, which stays out of
+the dependencies so that `npm install` and `npm test` need no browser. It fails on the two demo
+defects found in the review (figures squashed below about 650 px; a 2.7 s freeze at conflict 1) and
+passes after the fixes. Given up: it is run by hand, not by `npm test` or CI.

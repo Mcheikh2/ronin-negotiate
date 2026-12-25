@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Only the latest release (currently 0.1.0) receives fixes. This is an experimental research library;
+Only the latest release (currently 0.1.1) receives fixes. This is an experimental research library;
 there is no long-term support.
 
 ## Reporting a vulnerability

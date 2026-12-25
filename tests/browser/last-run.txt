@@ -1,0 +1,33 @@
+demo-controls: http://127.0.0.1:47390/ in C:/Program Files/Google/Chrome/Application/chrome.exe
+PASS  default load shows the whole session  "62 of 62 moves"
+PASS  default settings  {"seed":"7","a":"bayesian","b":"conceder","outcome":"agreement in round 31"}
+PASS  the page requests only its own origin  ["127.0.0.1:47390"]
+PASS  ‹ steps one move back (twice)  "60 of 62 moves"
+PASS  › steps one move forward  "61 of 62 moves"
+PASS  Play finishes the last move and turns back into Play  {"label":"62 of 62 moves","play":"Play"}
+PASS  Play at the end starts again and animates  {"label":"3 of 62 moves","play":"Pause"}
+PASS  the animation advances over time  {"before":3,"after":"11 of 62 moves"}
+PASS  Pause stops the animation  {"paused":11,"now":"11 of 62 moves"}
+PASS  the replayed move is kept in the address bar  "#seed=7&issues=4&values=6&rho=0.5&rounds=60&a=bayesian&b=conceder&turn=11"
+PASS  ArrowRight steps forward  "12 of 62 moves"
+PASS  ArrowLeft steps back  "10 of 62 moves"
+PASS  Space starts playing  "Pause"
+PASS  Space again pauses  {"play":"Play","label":"14 of 62 moves"}
+PASS  Space on the focused Play button toggles once  {"before":"14 of 62 moves","after":"18 of 62 moves","play":"Pause"}
+PASS  Space on the focused › button does not both step and play  {"before":"18 of 62 moves","after":"22 of 62 moves","play":"Pause"}
+PASS  Next seed moves to the next seed and puts it in the address bar  {"seed":"8","hash":"#seed=8&issues=4&values=6&rho=0.5&rounds=60&a=bayesian&b=conceder"}
+PASS  issues = 99 is clamped to 6  {"issues":"6","facts":"6 issues, 13,824 outcomes, 43 Pareto-optimal; opposition 0.409; reservation values 0.09 and 0.01."}
+PASS  hostile address-bar values are clamped or replaced by defaults  {"label":"9 of 9 moves","play":"Play","hash":"#seed=0&issues=4&values=7&rho=1&rounds=5&a=bayesian&b=conceder","seed":"0","issues":"4","values":"7","rounds":"5","rho":"1","a":"bayesian","b":"conceder","outcome":"agreement in round 5","facts":"4 issues, 1,050 outcomes, 1050 Pareto-optimal; opposition 0.707; reservation values 0.28 and 0.25."}
+PASS  no element is injected from the address bar  {"imgs":0}
+PASS  a new address loads its session  {"seed":"3","a":"boulware","b":"tit-for-tat","outcome":"agreement in round 72"}
+PASS  the largest settings load  {"ms":154,"label":"727 of 727 moves","facts":"6 issues, 18,750 outcomes, 187 Pareto-optimal; opposition 0.664; reservation values 0.28 and 0.02.","outcome":"agreement in round 364"}
+PASS  one replay step at the largest settings  {"ms":65}
+PASS  a domain with every outcome on the frontier loads in under a second  {"ms":41,"facts":"6 issues, 18,750 outcomes, 18750 Pareto-optimal; opposition 0.707; reservation values 0.23 and 0.24.","outcome":"agreement in round 52"}
+PASS  no sideways scrolling at 1000 px  {"scroll":1000,"inner":1000}
+PASS  the figures keep their aspect ratio at 1000 px  [{"id":"space","shown":1,"drawn":1},{"id":"dance","shown":0.411,"drawn":0.411},{"id":"beliefs","shown":0.536,"drawn":0.536}]
+PASS  no sideways scrolling at 700 px  {"scroll":700,"inner":700}
+PASS  the figures keep their aspect ratio at 700 px  [{"id":"space","shown":1,"drawn":1},{"id":"dance","shown":0.411,"drawn":0.411},{"id":"beliefs","shown":0.536,"drawn":0.536}]
+PASS  no sideways scrolling at 420 px  {"scroll":420,"inner":420}
+PASS  the figures keep their aspect ratio at 420 px  [{"id":"space","shown":1,"drawn":1},{"id":"dance","shown":0.41,"drawn":0.411},{"id":"beliefs","shown":0.537,"drawn":0.536}]
+PASS  no console errors or warnings  []
+31 passed, 0 failed

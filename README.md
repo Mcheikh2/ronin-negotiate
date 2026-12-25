@@ -62,8 +62,9 @@ Every picture is a capture of the running demo or of a real command; how each wa
 
 From `npm run experiments` (seed 20261225, 60 two-party and 40 three-party generated domains,
 11,180 sessions; the recorded run took 25.8 s of wall time on a Ryzen 9 7900X that was busy with
-other work, Node 24.21). The full tables, the method
-and the threats to validity are in [docs/RESULTS.md](docs/RESULTS.md).
+other work, Node 24.21, and two re-runs in the review took 14.5 s and 15.3 s with byte-identical
+data). The full tables, the method and the threats to validity are in
+[docs/RESULTS.md](docs/RESULTS.md).
 
 ![Mean utility of each strategy against its opponents' mean utility](docs/figures/fig1-strategies.svg)
 
@@ -72,7 +73,8 @@ and the threats to validity are in [docs/RESULTS.md](docs/RESULTS.md).
   (0.688 / 0.688) and agrees least often (95.1 %).
 - **Opponent models make agreements more efficient, and the gain goes mostly to the opponent.**
   In paired comparisons the frequency and Bayesian models cut the distance to the Pareto frontier
-  by 0.005 to 0.008 and raise the opponent's utility by about 0.01, but not the learner's own.
+  by 0.005 to 0.008 and raise the opponent's utility by about 0.01; the learner's own rises by
+  0.003 at most (at the narrowest band) and falls by up to 0.007 at the widest.
 - **Model accuracy depends on the opponent behaving as the model assumes.** Against a fast
   conceder, the frequency model's estimate ends negatively correlated with the truth
   (r = −0.21 ± 0.14).
@@ -106,13 +108,19 @@ The settings live in the address bar, so a view can be linked, for example
 ## Run the tests and the experiments
 
 ```sh
-npm test               # 58 tests: library, protocol, agents, tournaments, server, experiments, examples
+npm test               # 62 tests: library, protocol, agents, tournaments, server, experiments, examples
 npm run typecheck      # tsc over src, demo, scripts, tests, experiments and examples
 npm run experiments    # every experiment: results/*.json, docs/figures/*.svg, tables in docs/RESULTS.md
 npm run experiments:quick   # a small run into scratch/quick, about a second
 ```
 
 The last test run is saved in [tests/last-run.txt](tests/last-run.txt).
+
+The demo's controls (replay, Play, keyboard, Next seed, address-bar values, the largest settings and
+narrow screens) are checked in a browser by `node tests/browser/demo-controls.mjs` while the demo
+runs. It is not part of `npm test`: it needs Google Chrome and `playwright-core`, which is not a
+dependency (`npm install --no-save playwright-core`, or set `PLAYWRIGHT_CORE` to its `index.mjs`).
+Its last output is in [tests/browser/last-run.txt](tests/browser/last-run.txt).
 
 ## Use the library
 
@@ -178,10 +186,10 @@ serves the demo built into the package.
 
 | | |
 |---|---|
-| Tested | Windows 11 Pro (10.0.26300), Node.js 24.21.0, demo in Google Chrome (through the capture tool) |
+| Tested | Windows 11 Pro (10.0.26300), Node.js 24.21.0, demo in Google Chrome (headless, through the capture tool and `tests/browser/demo-controls.mjs`) |
 | Expected to work, not tested | Linux and macOS with Node.js 24; current Firefox and Safari |
 | Requirements | Node.js 24 or newer (the sources use Node's built-in TypeScript type stripping); a browser with canvas and ES2023 for the demo |
-| Resources | The experiments run in one thread; the recorded full run took 25.8 s on a busy Ryzen 9 7900X. The demo keeps domains under 20,000 outcomes |
+| Resources | The experiments run in one thread; the recorded full run took 25.8 s on a busy Ryzen 9 7900X. The demo keeps domains under 20,000 outcomes; at its largest settings a session is computed and drawn in about 0.2 s in Chrome on that machine |
 
 ## Known limitations
 
@@ -196,6 +204,10 @@ serves the demo built into the package.
   are not; small samples in E5's high-opposition bins.
 - **Determinism is per engine.** Results are byte-identical on Node 24.21; another JavaScript engine
   may round `Math.pow` or `Math.exp` differently and change individual sessions (not tested).
+- **Discounting is respected, not exploited.** With a discount factor below 1 the agents never
+  agree below their reservation value after discounting (since 0.1.1), but their concession curves
+  ignore the discount, so in discounted domains they mostly walk away (108 of 120 sessions at
+  δ = 0.98 in the agents' tests). The experiments use no discounting.
 - **Agents are trusted code.** The protocol catches exceptions and invalid actions, but it is a
   simulator, not a sandbox.
 - **The demo is two-party only**; three-party sessions run in the library and the experiments.

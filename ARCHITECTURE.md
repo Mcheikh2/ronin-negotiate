@@ -88,9 +88,11 @@ therefore change individual sessions; this was not tested.
 ## Trust boundaries
 
 - Agents are trusted code running in the same process. The protocol catches an agent that throws
-  or returns an invalid action and ends the session with `endedBy: "error"`, but it does not stop an
-  agent from reading another party's utility function through shared memory if someone wires one
-  in. The library is a simulator, not a sandbox for untrusted agents.
+  or returns an invalid action and ends the session with `endedBy: "error"` (it reads each action
+  once, hands the other parties a frozen copy and copes with values it cannot print), but it does
+  not stop an agent from reading another party's utility function through shared memory if someone
+  wires one in, nor from looping forever. The library is a simulator, not a sandbox for untrusted
+  agents.
 - The demo page runs entirely in the browser and makes no network request beyond its own files.
 - `scripts/serve.ts` binds to 127.0.0.1 only, answers GET and HEAD, serves a fixed list of file
   types from `dist/site`, refuses dotfiles, paths that leave the folder (also through links) and
@@ -100,4 +102,8 @@ therefore change individual sessions; this was not tested.
 
 Analysis enumerates the outcome space, so domains are limited to 100,000 outcomes by default
 (`maxOutcomes` raises it) and issues to 65,536 values. Sessions are limited to 100,000 rounds. The
-demo keeps domains under 20,000 outcomes so that a session and its plots take well under a second.
+demo keeps domains under 20,000 outcomes so that a session and its plots take well under a second
+(about 0.2 s at its largest settings in Chrome, `tests/browser/last-run.txt`). The two-party
+Pareto frontier takes one O(N log N) sweep; with three or more parties the search is quadratic when
+most outcomes are Pareto-optimal (before 0.1.1 two parties used it too, and a constant-sum demo
+domain of 18,750 outcomes took about 3 s).

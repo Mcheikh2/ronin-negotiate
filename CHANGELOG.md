@@ -5,6 +5,38 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-25
+
+Fixes from the independent review (VERIFICATION.md). The experiment data is unchanged, byte for
+byte.
+
+### Fixed
+
+- Agents ignored discount factors: in discounted domains most agreements left a party below its
+  reservation value. They now compare discounted values, never offer or accept anything worth less
+  than their reservation value after discounting, and walk away when no offer of theirs can reach it.
+- The protocol crashed instead of ending the session with `endedBy: "error"` when an agent returned
+  an action it could not print (a BigInt, a cyclic object), an action whose getter throws, or threw
+  an object without a prototype; an outcome getter that changed between reads was checked as one
+  outcome and recorded as another. Actions are now read once and observers get a frozen copy.
+  `stopAfterTurns` rejects negative, fractional and non-numeric values instead of ignoring them.
+- The two-party Pareto frontier took about 3 s on the demo's constant-sum domains (18,750 outcomes,
+  all Pareto-optimal) and froze the page; it now takes one O(N log N) sweep.
+- The demo squashed its figures sideways on screens narrower than about 650 px.
+- `package-lock.json` lacked the package's `bin` entry, so `npm install` rewrote it.
+- RESULTS.md and the README overstated two E2 findings: the learner's own utility rises by
+  +0.003 ± 0.003 at band 0.02 (not "not measurably"), and the Bayesian model's Nash-ratio interval
+  at band 0.1 excludes zero.
+- The CI workflow ran on pushes to `main` only; the repository's branch is `master`.
+
+### Added
+
+- `tests/browser/demo-controls.mjs`, a browser check of the demo's controls (not part of
+  `npm test`; it needs Chrome and playwright-core).
+- 4 tests: discounted reservation values, hostile actions, frozen observations and the two-party
+  frontier with ties and duplicates against brute force (62 in all); `stopAfterTurns` validation
+  joins an existing test.
+
 ## [0.1.0] - 2026-12-25
 
 First release, as experiment E04 of RONIN Labs.

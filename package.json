@@ -1,6 +1,6 @@
 {
   "name": "ronin-negotiate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Multi-agent negotiation simulations without language models: stacked alternating offers, time-dependent, tit-for-tat and opponent-modelling agents, seeded tournaments and outcome-space analysis.",
   "license": "Apache-2.0",
   "type": "module",
