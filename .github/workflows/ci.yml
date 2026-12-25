@@ -1,0 +1,36 @@
+# Continuous integration. This workflow has never been run: the project was built and tested
+# locally on Windows 11 only (see README.md). It is written to match the local commands exactly.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run experiments:quick
+      # The full run is deterministic on one engine; this shows whether another platform's
+      # Node.js reproduces the committed data byte for byte.
+      - run: npm run experiments
+      - name: Committed results reproduced
+        shell: bash
+        run: git diff --exit-code -- results/e1-tournament.json results/e1-sessions.csv results/e2-models.json results/e3-accuracy.json results/e4-multilateral.json results/e5-opposition.json docs/figures

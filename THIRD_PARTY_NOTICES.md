@@ -17,14 +17,14 @@ None. The library (`src/`, built to `dist/lib/`) imports nothing outside itself.
 Copyright line from the font's licence file: "Copyright 2001-2021 The STIX Fonts Project Authors
 (https://github.com/stipub/stixfonts), with Reserved Font Name "TM Math". STIX Fonts™ is a trademark of
 The Institute of Electrical and Electronics Engineers, Inc." The full licence is in
-`demo/fonts/OFL-STIX-Two-Text.txt`. `demo/fonts.css` is generated from the package's CSS (font paths
+`demo/fonts/OFL-STIX-Two-Text.txt` (`dist/site/fonts/OFL-STIX-Two-Text.txt` in the npm package). `demo/fonts.css` is generated from the package's CSS (font paths
 rewritten, `font-display` changed to `block`).
 
 ## Development dependencies (not shipped)
 
 | Package | Version | Licence | Used for |
 |---|---|---|---|
-| `typescript` | 7.1.2 | Apache-2.0 | type checking and compiling `src/` and `demo/` |
+| `typescript` | 7.1.2 | Apache-2.0 | type checking and compiling `src/`, `demo/` and the demo server |
 | `@typescript/typescript-win32-x64` | 7.1.2 | Apache-2.0 | the compiler binary for Windows (platform package of `typescript`) |
 | `@types/node` | 24.19.5 | MIT | Node.js type definitions for scripts and tests |
 | `undici-types` | 7.24.6 | MIT | dependency of `@types/node` |

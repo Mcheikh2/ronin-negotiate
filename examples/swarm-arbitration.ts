@@ -77,7 +77,7 @@ console.log(`outcomes: ${domain.size} (${workerSplits.length} worker splits × $
 console.log(`fair-share fallback (reservation values), ${NAMES.join(" / ")}: ${fmt(analysis.reservations)}`);
 console.log(`outcomes every agent prefers to the fallback: ${analysis.agreeable}; Pareto-optimal outcomes: ${analysis.frontier.length}`);
 if (analysis.nash) {
-  console.log(`Nash bargaining solution (needs every private utility, which no arbiter has): ${describe(analysis.nash.outcome)} → ${fmt(analysis.nash.utilities)}`);
+  console.log(`Nash bargaining solution (computed from every agent's utility function): ${describe(analysis.nash.outcome)} → ${fmt(analysis.nash.utilities)}`);
 }
 
 const lineup: StrategyId[] = ["bayesian", "frequency", "boulware"];

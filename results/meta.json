@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25T17:11:38.488Z",
+ "date": "2026-12-25T17:23:17.224Z",
  "command": "npm run experiments",
  "quick": false,
  "seed": 20261225,
@@ -10,19 +10,19 @@
  "totalMemoryGB": 63,
  "timings": {
   "E1": {
-   "ms": 1879,
+   "ms": 3858,
    "sessions": 2940
   },
   "E2": {
-   "ms": 3648,
+   "ms": 5647,
    "sessions": 5760
   },
   "E3": {
-   "ms": 1082,
+   "ms": 1246,
    "sessions": 240
   },
   "E4": {
-   "ms": 7578,
+   "ms": 13503,
    "sessions": 2240
   }
  },

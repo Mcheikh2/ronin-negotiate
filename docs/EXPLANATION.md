@@ -178,10 +178,11 @@ in the last digit, which can change individual sessions (not tested).
 
 ## 10. Cost
 
-On the machine of [RESULTS.md](RESULTS.md) (Ryzen 9 7900X, Node 24.21), the full experiment run
-plays 11,180 sessions in about 15 seconds of wall time, in one process: about 1,500 two-party
-sessions per second with random or frequency-model bid selection, about 300 three-party sessions
-per second. The measured timings per experiment are in the generated table at the top of
-RESULTS.md. The cost of a session is dominated by bid selection with a model (up to 512 candidate
+The full experiment run plays 11,180 sessions in one thread. The recorded run, on the machine of
+[RESULTS.md](RESULTS.md) (Ryzen 9 7900X, Node 24.21) while other programs were busy on it, took
+25.8 s of wall time: 762 two-party sessions per second in E1, 1,020 in E2 and 166 three-party
+sessions per second in E4 (the generated table at the top of RESULTS.md). Earlier runs during
+development, on a less loaded machine, were about twice as fast; their tables are in the git
+history of RESULTS.md. The cost of a session is dominated by bid selection with a model (up to 512 candidate
 outcomes rated per bid) and by the Bayesian update (linear in the number of hypotheses, at most 720
 per factor).

@@ -1,0 +1,104 @@
+
+> ronin-negotiate@0.1.0 test
+> node --test --test-reporter=spec "tests/*.test.ts"
+
+▶ time-dependent tactics (Faratin et al. 1998)
+  ✔ start at Pmax, end at Pmin, and order Boulware > Linear > Conceder in between (0.9261ms)
+  ✔ never increase over time (0.4607ms)
+  ✔ reject invalid parameters (0.4894ms)
+✔ time-dependent tactics (Faratin et al. 1998) (3.0284ms)
+▶ BOA agents
+  ✔ never offer below their reservation value and never accept below it (153.6882ms)
+  ✔ accept an offer worth at least their next bid (AC_next) (0.8677ms)
+  ✔ accept anything above their reservation value on their last turn (0.5321ms)
+  ✔ refuse the oracle model without the real utility functions (0.2182ms)
+  ✔ with an oracle, choose the band outcome best for the opponent (0.6351ms)
+✔ BOA agents (156.5766ms)
+▶ frequency model
+  ✔ raises the weight of the issue the opponent never changes and favours its frequent values (0.6934ms)
+✔ frequency model (0.9036ms)
+▶ Bayesian model
+  ✔ learns a conceding opponent's preferences well enough to correlate with them (31.8521ms)
+  ✔ is deterministic for a given stream (35.9838ms)
+✔ Bayesian model (68.1507ms)
+▶ utility helpers used by agents
+  ✔ keep decode/encode consistent for generated domains (0.6933ms)
+✔ utility helpers used by agents (0.8502ms)
+▶ rng
+  ✔ repeats its sequence for the same seed and differs for another seed (1.6985ms)
+  ✔ accepts string seeds and derives independent child seeds (0.408ms)
+  ✔ keeps int() inside its range and rejects bad arguments (1.6368ms)
+✔ rng (4.9704ms)
+▶ domain
+  ✔ numbers outcomes in mixed radix and round-trips them (0.5113ms)
+  ✔ builds a value table that agrees with valueOf (0.2775ms)
+  ✔ rejects malformed domains and oversized outcome spaces (0.4428ms)
+✔ domain (1.5558ms)
+▶ utility
+  ✔ computes additive utilities (0.3067ms)
+  ✔ discounts per turn of the agreed offer (0.2485ms)
+  ✔ sorts outcomes best first and finds utility bands like a linear scan (2.5503ms)
+  ✔ rejects invalid profiles (0.536ms)
+✔ utility (4.1179ms)
+▶ analysis
+  ✔ finds the same Pareto frontier as a brute-force check (2 parties, 25 scenarios) (9.9762ms)
+  ✔ finds the same Pareto frontier as a brute-force check (3 parties, 25 scenarios) (4.1713ms)
+  ✔ finds the Nash point and maximum welfare that a scan finds (8.8153ms)
+  ✔ puts every outcome on the frontier of a constant-sum game (637.2393ms)
+  ✔ computes Pearson correlation (0.3583ms)
+✔ analysis (661.3013ms)
+▶ scenario generator
+  ✔ is deterministic and respects its ranges (0.971ms)
+  ✔ shrinks value counts to fit maxOutcomes (7.2325ms)
+✔ scenario generator (8.5074ms)
+▶ examples
+  ✔ bilateral.ts runs and is deterministic (473.0862ms)
+  ✔ tournament.ts runs and is deterministic (413.0274ms)
+  ✔ swarm-arbitration.ts runs and is deterministic (3553.4ms)
+✔ examples (4441.0076ms)
+▶ experiments/run-all.ts --quick
+  ✔ writes identical data and figures on two runs (2343.7038ms)
+✔ experiments/run-all.ts --quick (2352.7015ms)
+▶ SAOP
+  ✔ agrees when the other party accepts, and reports realised utilities (3.2469ms)
+  ✔ needs every other party to accept in multilateral sessions (0.3929ms)
+  ✔ ends at the deadline with reservation values (0.2561ms)
+  ✔ lets a party walk away (0.1646ms)
+  ✔ turns protocol violations and exceptions into an error result instead of a crash (0.5112ms)
+  ✔ gives each party only the other parties' actions, in order (0.2655ms)
+  ✔ stops early when asked, for replaying a session up to a turn (0.1376ms)
+  ✔ validates its options (0.5068ms)
+✔ SAOP (6.8398ms)
+▶ Rubinstein (1982) check
+  ✔ reproduces the immediate agreement at x* = (1 − δ₂)/(1 − δ₁δ₂) (0.4163ms)
+  ✔ discounts an agreement reached one period later (0.2124ms)
+✔ Rubinstein (1982) check (0.8282ms)
+▶ resolveRequestPath
+  ✔ maps the root and folders to index.html and files to themselves (2.6002ms)
+  ✔ never leaves the site folder (1.7072ms)
+  ✔ refuses dotfiles, unknown types, missing files and folders without an index (0.8318ms)
+  ✔ refuses malformed and non-path targets (0.1872ms)
+  ✔ refuses a link inside the site that points outside it (8.2316ms)
+✔ resolveRequestPath (14.9182ms)
+▶ createStaticServer
+  ✔ listens on the loopback address only (0.5113ms)
+  ✔ serves files with their type and the security headers (37.9012ms)
+  ✔ answers HEAD without a body (6.7552ms)
+  ✔ refuses foreign Host headers, other methods and refused paths (7.359ms)
+✔ createStaticServer (78.1217ms)
+▶ tournaments
+  ✔ produce identical output for the same seed (determinism) (122.1667ms)
+  ✔ produce different output for another seed (118.8186ms)
+  ✔ are deterministic with three parties too (11.7479ms)
+  ✔ rotate seats across scenarios in multilateral tournaments (1.3225ms)
+  ✔ summarise entrants and pairs consistently (19.1578ms)
+  ✔ validate their configuration (0.8747ms)
+✔ tournaments (275.6779ms)
+ℹ tests 58
+ℹ suites 17
+ℹ pass 58
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4633.1121
