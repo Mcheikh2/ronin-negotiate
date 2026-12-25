@@ -18,7 +18,7 @@
 | Machine | Windows 11 Pro 10.0.26300 x64, AMD Ryzen 9 7900X (24 logical CPUs), 63 GB RAM, shared with other agents' builds during the review |
 | Runtime | Node.js v24.21.0, npm 11.6.2, Git Bash |
 | Browser | Google Chrome (installed), headless, driven by playwright-core 1.66.1 (Apache-2.0) from the RONIN Labs studio's `tools/` folder |
-| Capture tools | the studio's `tools/shot-web.mjs` and `tools/termshot.mjs`; `tools/mem-guard.sh` before heavy steps (22.5 to 24.4 GB free each time) |
+| Capture tools | the studio's `tools/shot-web.mjs` and `tools/termshot.mjs`; `tools/mem-guard.sh` before heavy steps (21.6 to 24.4 GB free each time) |
 | Ports | 47390 (demo), 47391 (pre-fix demo), 47394 and 47395 (installed package), all on 127.0.0.1 |
 
 Wall-clock timings on this machine varied about twofold between runs (see the experiment times).
@@ -87,10 +87,10 @@ Read from `results/*.json` with short Node scripts:
 
 ## 3. Exercising the claims
 
-**Reservation values, undiscounted.** Every E1 and E4 session was replayed with its trace
-(`scratch` script): E1, 2,940 sessions, 387,230 offers and accepts, none below the acting party's
-reservation value, 2,866 agreements, none below; E4, 2,240 sessions, 508,815 actions, no violation,
-2,142 agreements, none below.
+**Reservation values, undiscounted.** Every E1 and E4 session was replayed with its trace (a
+script in the review's scratch folder, since deleted): E1, 2,940 sessions, 387,230 offers and
+accepts, none below the acting party's reservation value, 2,866 agreements, none below; E4, 2,240
+sessions, 508,815 actions, no violation, 2,142 agreements, none below.
 
 **Reservation values, discounted.** 40 generated scenarios with δ = 0.98, reservation values 0.2 to
 0.3, 60 rounds, pairings Boulware–Conceder, Boulware–Boulware and Bayesian–tit-for-tat (120
@@ -235,7 +235,7 @@ commit and its checksums.
 | medium | The 95 % intervals treat sessions as independent and are too narrow; the E2 effects on the learner's own utility (±0.003) sit at the edge of those intervals and might not survive intervals clustered by scenario. |
 | low | The Pareto frontier for three or more parties is quadratic when most outcomes are Pareto-optimal (6.7 s for 31,500 outcomes, roughly a minute at the 100,000-outcome limit). The demo is two-party only, so only library users can hit it. |
 | low | The browser check runs by hand: it is outside `npm test` and CI and needs Chrome and playwright-core. |
-| low | Tournament session seeds join seat ids with `|`, so entrants whose ids contain `|` could share a random stream. |
+| low | Tournament session seeds join seat ids with a vertical bar, so entrants whose ids contain one could share a random stream. |
 | low | The README's images point to `docs/`, which the npm package does not ship (no `repository` field either), so they would not show on a package page. |
 
 ## 9. Processes and scratch
