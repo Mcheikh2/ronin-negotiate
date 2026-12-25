@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="500" viewBox="0 0 780 500" font-family="'STIX Two Text', 'Times New Roman', Times, serif" role="img" aria-label="Figure 1. Mean utility of each strategy and of its opponents, two-party round robin (E1).">
+<rect x="0" y="0" width="780" height="500" fill="#ffffff"/>
+<line x1="80" y1="400" x2="440" y2="400" stroke="#111111" stroke-width="1"/>
+<line x1="80" y1="40" x2="80" y2="400" stroke="#111111" stroke-width="1"/>
+<line x1="80" y1="400" x2="80" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="80" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.5</text>
+<line x1="125" y1="400" x2="125" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="125" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.55</text>
+<line x1="170" y1="400" x2="170" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="170" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.6</text>
+<line x1="215" y1="400" x2="215" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="215" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.65</text>
+<line x1="260" y1="400" x2="260" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="260" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.7</text>
+<line x1="305" y1="400" x2="305" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="305" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.75</text>
+<line x1="350" y1="400" x2="350" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="350" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.8</text>
+<line x1="395" y1="400" x2="395" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="395" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.85</text>
+<line x1="440" y1="400" x2="440" y2="404" stroke="#111111" stroke-width="1"/>
+<text x="440" y="417" font-size="11.5" text-anchor="middle" fill="#111111">0.9</text>
+<line x1="76" y1="400" x2="80" y2="400" stroke="#111111" stroke-width="1"/>
+<text x="73" y="404" font-size="11.5" text-anchor="end" fill="#111111">0.5</text>
+<line x1="76" y1="355" x2="80" y2="355" stroke="#111111" stroke-width="1"/>
+<text x="73" y="359" font-size="11.5" text-anchor="end" fill="#111111">0.55</text>
+<line x1="76" y1="310" x2="80" y2="310" stroke="#111111" stroke-width="1"/>
+<text x="73" y="314" font-size="11.5" text-anchor="end" fill="#111111">0.6</text>
+<line x1="76" y1="265" x2="80" y2="265" stroke="#111111" stroke-width="1"/>
+<text x="73" y="269" font-size="11.5" text-anchor="end" fill="#111111">0.65</text>
+<line x1="76" y1="220" x2="80" y2="220" stroke="#111111" stroke-width="1"/>
+<text x="73" y="224" font-size="11.5" text-anchor="end" fill="#111111">0.7</text>
+<line x1="76" y1="175" x2="80" y2="175" stroke="#111111" stroke-width="1"/>
+<text x="73" y="179" font-size="11.5" text-anchor="end" fill="#111111">0.75</text>
+<line x1="76" y1="130" x2="80" y2="130" stroke="#111111" stroke-width="1"/>
+<text x="73" y="134" font-size="11.5" text-anchor="end" fill="#111111">0.8</text>
+<line x1="76" y1="85" x2="80" y2="85" stroke="#111111" stroke-width="1"/>
+<text x="73" y="89" font-size="11.5" text-anchor="end" fill="#111111">0.85</text>
+<line x1="76" y1="40" x2="80" y2="40" stroke="#111111" stroke-width="1"/>
+<text x="73" y="44" font-size="11.5" text-anchor="end" fill="#111111">0.9</text>
+<text x="260" y="436" font-size="13" text-anchor="middle" font-style="italic" fill="#111111">mean utility of the strategy</text>
+<text x="38" y="220" font-size="13" text-anchor="middle" font-style="italic" fill="#111111" transform="rotate(-90 38 220)">mean utility of its opponents</text>
+<line x1="80" y1="400" x2="440" y2="40" stroke="#8c8c8c" stroke-width="0.8" stroke-dasharray="3 4"/>
+<text x="410" y="44" font-size="11" text-anchor="end" font-style="italic" fill="#8c8c8c">equal split</text>
+<line x1="298.14" y1="269.56" x2="323.42" y2="269.56" stroke="#111111" stroke-width="1"/>
+<line x1="310.78" y1="284.17" x2="310.78" y2="254.95" stroke="#111111" stroke-width="1"/>
+<circle cx="310.78" cy="269.56" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<line x1="184.52" y1="141.04" x2="212" y2="141.04" stroke="#111111" stroke-width="1"/>
+<line x1="198.26" y1="154.15" x2="198.26" y2="127.94" stroke="#111111" stroke-width="1"/>
+<circle cx="198.26" cy="141.04" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="217" y="136.04" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Linear</text>
+<line x1="137.83" y1="101.4" x2="166.01" y2="101.4" stroke="#111111" stroke-width="1"/>
+<line x1="151.92" y1="113.73" x2="151.92" y2="89.07" stroke="#111111" stroke-width="1"/>
+<circle cx="151.92" cy="101.4" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="171.01" y="96.4" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Conceder</text>
+<line x1="235.35" y1="230.65" x2="262.44" y2="230.65" stroke="#111111" stroke-width="1"/>
+<line x1="248.9" y1="244.72" x2="248.9" y2="216.57" stroke="#111111" stroke-width="1"/>
+<circle cx="248.9" cy="230.65" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="267.44" y="225.65" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Tit-for-tat</text>
+<line x1="295.86" y1="259.72" x2="320.97" y2="259.72" stroke="#111111" stroke-width="1"/>
+<line x1="308.42" y1="274.53" x2="308.42" y2="244.91" stroke="#111111" stroke-width="1"/>
+<circle cx="308.42" cy="259.72" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<line x1="296.2" y1="261.73" x2="321.36" y2="261.73" stroke="#111111" stroke-width="1"/>
+<line x1="308.78" y1="276.49" x2="308.78" y2="246.96" stroke="#111111" stroke-width="1"/>
+<circle cx="308.78" cy="261.73" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<line x1="298.45" y1="257.09" x2="323.44" y2="257.09" stroke="#111111" stroke-width="1"/>
+<line x1="310.95" y1="271.74" x2="310.95" y2="242.44" stroke="#111111" stroke-width="1"/>
+<circle cx="310.95" cy="257.09" r="3.6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<rect x="297.62" y="246.29" width="24.13" height="34.07" fill="none" stroke="#8c8c8c" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="520" y1="350" x2="720" y2="350" stroke="#111111" stroke-width="1"/>
+<line x1="520" y1="150" x2="520" y2="350" stroke="#111111" stroke-width="1"/>
+<line x1="539.68" y1="350" x2="539.68" y2="354" stroke="#111111" stroke-width="1"/>
+<text x="539.68" y="367" font-size="11.5" text-anchor="middle" fill="#111111">0.74</text>
+<line x1="592.52" y1="350" x2="592.52" y2="354" stroke="#111111" stroke-width="1"/>
+<text x="592.52" y="367" font-size="11.5" text-anchor="middle" fill="#111111">0.75</text>
+<line x1="645.35" y1="350" x2="645.35" y2="354" stroke="#111111" stroke-width="1"/>
+<text x="645.35" y="367" font-size="11.5" text-anchor="middle" fill="#111111">0.76</text>
+<line x1="698.19" y1="350" x2="698.19" y2="354" stroke="#111111" stroke-width="1"/>
+<text x="698.19" y="367" font-size="11.5" text-anchor="middle" fill="#111111">0.77</text>
+<line x1="516" y1="312.66" x2="520" y2="312.66" stroke="#111111" stroke-width="1"/>
+<text x="513" y="316.66" font-size="11.5" text-anchor="end" fill="#111111">0.64</text>
+<line x1="516" y1="259.82" x2="520" y2="259.82" stroke="#111111" stroke-width="1"/>
+<text x="513" y="263.82" font-size="11.5" text-anchor="end" fill="#111111">0.65</text>
+<line x1="516" y1="206.99" x2="520" y2="206.99" stroke="#111111" stroke-width="1"/>
+<text x="513" y="210.99" font-size="11.5" text-anchor="end" fill="#111111">0.66</text>
+<line x1="516" y1="154.15" x2="520" y2="154.15" stroke="#111111" stroke-width="1"/>
+<text x="513" y="158.15" font-size="11.5" text-anchor="end" fill="#111111">0.67</text>
+<text x="520" y="140" font-size="13.5" text-anchor="start" fill="#111111">detail of the dashed box</text>
+<line x1="321.75" y1="246.29" x2="520" y2="150" stroke="#8c8c8c" stroke-width="0.6" stroke-dasharray="2 2"/>
+<circle cx="626.44" cy="286.6" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="634.44" y="290.6" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Boulware</text>
+<circle cx="612.57" cy="228.84" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="620.57" y="232.84" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Frequency learner</text>
+<circle cx="614.72" cy="240.6" r="3.6" fill="#111111" stroke="#111111" stroke-width="1.2"/>
+<text x="622.72" y="258.6" font-size="12" text-anchor="start" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Bayesian learner</text>
+<circle cx="627.43" cy="213.4" r="3.6" fill="#ffffff" stroke="#111111" stroke-width="1.2"/>
+<text x="635.43" y="217.4" font-size="12" text-anchor="start" font-style="italic" fill="#111111" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Oracle (reference)</text>
+<text x="520" y="390" font-size="11" text-anchor="start" fill="#8c8c8c">Their 95 % intervals (± 0.014 to 0.016)</text>
+<text x="520" y="404" font-size="11" text-anchor="start" fill="#8c8c8c">are wider than this box and overlap.</text>
+<text x="40" y="466" font-size="12" text-anchor="start" font-style="italic" fill="#111111">Figure 1. Mean utility of each strategy and of its opponents, two-party round robin (E1).</text>
+<text x="40" y="484" font-size="11.5" text-anchor="start" fill="#8c8c8c">Bars are 95 % intervals (1.96 standard errors). Open circle: the oracle, a reference that knows its opponent's utility.</text>
+</svg>

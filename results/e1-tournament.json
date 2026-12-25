@@ -1,0 +1,1353 @@
+{
+ "config": {
+  "name": "E1 bilateral round robin",
+  "seed": 3704074249,
+  "scenarios": 60,
+  "scenarioSpec": {
+   "issues": [
+    2,
+    5
+   ],
+   "values": [
+    2,
+    7
+   ],
+   "opposition": [
+    0,
+    1
+   ],
+   "reservation": [
+    0,
+    0.3
+   ],
+   "maxOutcomes": 10000,
+   "parties": 2
+  },
+  "deadlineRounds": 100,
+  "entrants": [
+   {
+    "id": "boulware",
+    "label": "Boulware",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 0.2
+     }
+    }
+   },
+   {
+    "id": "linear",
+    "label": "Linear",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 1
+     }
+    }
+   },
+   {
+    "id": "conceder",
+    "label": "Conceder",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 2
+     }
+    }
+   },
+   {
+    "id": "tit-for-tat",
+    "label": "Tit-for-tat",
+    "spec": {
+     "bidding": {
+      "kind": "tit-for-tat",
+      "kick": 0.02
+     }
+    }
+   },
+   {
+    "id": "frequency",
+    "label": "Frequency learner",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 0.2
+     },
+     "model": "frequency"
+    }
+   },
+   {
+    "id": "bayesian",
+    "label": "Bayesian learner",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 0.2
+     },
+     "model": "bayesian"
+    }
+   },
+   {
+    "id": "oracle",
+    "label": "Oracle (reference)",
+    "spec": {
+     "bidding": {
+      "kind": "time-dependent",
+      "e": 0.2
+     },
+     "model": "oracle"
+    }
+   }
+  ]
+ },
+ "scenarios": [
+  {
+   "index": 0,
+   "seed": 2845469869,
+   "issues": 2,
+   "outcomes": 28,
+   "rho": 0.27019897592253983,
+   "opposition": 0.1722806429376229,
+   "agreeable": 22,
+   "frontier": 3
+  },
+  {
+   "index": 1,
+   "seed": 3402481153,
+   "issues": 3,
+   "outcomes": 245,
+   "rho": 0.05145583092235029,
+   "opposition": 0.2990860490168608,
+   "agreeable": 99,
+   "frontier": 7
+  },
+  {
+   "index": 2,
+   "seed": 4200184643,
+   "issues": 2,
+   "outcomes": 12,
+   "rho": 0.9534682487137616,
+   "opposition": 0.6975537238660012,
+   "agreeable": 7,
+   "frontier": 12
+  },
+  {
+   "index": 3,
+   "seed": 2676810704,
+   "issues": 4,
+   "outcomes": 120,
+   "rho": 0.6297582981642336,
+   "opposition": 0.42617523705808147,
+   "agreeable": 108,
+   "frontier": 16
+  },
+  {
+   "index": 4,
+   "seed": 1293223763,
+   "issues": 4,
+   "outcomes": 144,
+   "rho": 0.20826738025061786,
+   "opposition": 0.43363379531687707,
+   "agreeable": 104,
+   "frontier": 15
+  },
+  {
+   "index": 5,
+   "seed": 2519950037,
+   "issues": 3,
+   "outcomes": 84,
+   "rho": 0.7252634211909026,
+   "opposition": 0.6405683093423583,
+   "agreeable": 57,
+   "frontier": 35
+  },
+  {
+   "index": 6,
+   "seed": 4062939809,
+   "issues": 4,
+   "outcomes": 560,
+   "rho": 0.6012048730626702,
+   "opposition": 0.5360080147779586,
+   "agreeable": 534,
+   "frontier": 39
+  },
+  {
+   "index": 7,
+   "seed": 1446362877,
+   "issues": 5,
+   "outcomes": 3430,
+   "rho": 0.5849608222488314,
+   "opposition": 0.47285483439407067,
+   "agreeable": 3218,
+   "frontier": 44
+  },
+  {
+   "index": 8,
+   "seed": 1015497832,
+   "issues": 5,
+   "outcomes": 360,
+   "rho": 0.8673864458687603,
+   "opposition": 0.664287049673874,
+   "agreeable": 324,
+   "frontier": 63
+  },
+  {
+   "index": 9,
+   "seed": 2665793225,
+   "issues": 2,
+   "outcomes": 8,
+   "rho": 0.2846018075942993,
+   "opposition": 0.2257857075350579,
+   "agreeable": 6,
+   "frontier": 2
+  },
+  {
+   "index": 10,
+   "seed": 475338519,
+   "issues": 4,
+   "outcomes": 84,
+   "rho": 0.25393149303272367,
+   "opposition": 0.03722513371868597,
+   "agreeable": 71,
+   "frontier": 5
+  },
+  {
+   "index": 11,
+   "seed": 4113868440,
+   "issues": 5,
+   "outcomes": 2058,
+   "rho": 0.9251505916472524,
+   "opposition": 0.6970266038888575,
+   "agreeable": 1857,
+   "frontier": 354
+  },
+  {
+   "index": 12,
+   "seed": 1014892289,
+   "issues": 5,
+   "outcomes": 756,
+   "rho": 0.829685780685395,
+   "opposition": 0.6063529511236803,
+   "agreeable": 709,
+   "frontier": 61
+  },
+  {
+   "index": 13,
+   "seed": 2251025319,
+   "issues": 2,
+   "outcomes": 25,
+   "rho": 0.3109192275442183,
+   "opposition": 0.08978169162722327,
+   "agreeable": 15,
+   "frontier": 3
+  },
+  {
+   "index": 14,
+   "seed": 3239251909,
+   "issues": 4,
+   "outcomes": 270,
+   "rho": 0.2598271300084889,
+   "opposition": 0.4276049753839063,
+   "agreeable": 145,
+   "frontier": 16
+  },
+  {
+   "index": 15,
+   "seed": 615756526,
+   "issues": 3,
+   "outcomes": 105,
+   "rho": 0.47925531677901745,
+   "opposition": 0.5711312275445584,
+   "agreeable": 56,
+   "frontier": 14
+  },
+  {
+   "index": 16,
+   "seed": 3281005700,
+   "issues": 3,
+   "outcomes": 72,
+   "rho": 0.20656930468976498,
+   "opposition": 0.22296074016108103,
+   "agreeable": 69,
+   "frontier": 7
+  },
+  {
+   "index": 17,
+   "seed": 4222059578,
+   "issues": 2,
+   "outcomes": 9,
+   "rho": 0.4982396080158651,
+   "opposition": 0.35776134854785085,
+   "agreeable": 6,
+   "frontier": 4
+  },
+  {
+   "index": 18,
+   "seed": 1062032116,
+   "issues": 5,
+   "outcomes": 2100,
+   "rho": 0.2923220272641629,
+   "opposition": 0.32401101985585046,
+   "agreeable": 1979,
+   "frontier": 28
+  },
+  {
+   "index": 19,
+   "seed": 1131577390,
+   "issues": 2,
+   "outcomes": 12,
+   "rho": 0.06366159254685044,
+   "opposition": 0.45925715649294035,
+   "agreeable": 7,
+   "frontier": 4
+  },
+  {
+   "index": 20,
+   "seed": 1724325974,
+   "issues": 2,
+   "outcomes": 24,
+   "rho": 0.1649968884885311,
+   "opposition": 0.33772975295122054,
+   "agreeable": 16,
+   "frontier": 8
+  },
+  {
+   "index": 21,
+   "seed": 2972024384,
+   "issues": 2,
+   "outcomes": 28,
+   "rho": 0.8191830576397479,
+   "opposition": 0.6415881102223943,
+   "agreeable": 8,
+   "frontier": 15
+  },
+  {
+   "index": 22,
+   "seed": 702789839,
+   "issues": 3,
+   "outcomes": 75,
+   "rho": 0.04148467886261642,
+   "opposition": 0.028271496247253752,
+   "agreeable": 53,
+   "frontier": 5
+  },
+  {
+   "index": 23,
+   "seed": 79310803,
+   "issues": 2,
+   "outcomes": 21,
+   "rho": 0.383025289978832,
+   "opposition": 0.486187685708446,
+   "agreeable": 18,
+   "frontier": 5
+  },
+  {
+   "index": 24,
+   "seed": 1798884955,
+   "issues": 3,
+   "outcomes": 126,
+   "rho": 0.18840577732771635,
+   "opposition": 0.1308208034129816,
+   "agreeable": 104,
+   "frontier": 9
+  },
+  {
+   "index": 25,
+   "seed": 1729982963,
+   "issues": 3,
+   "outcomes": 16,
+   "rho": 0.1593422929290682,
+   "opposition": 0.31491786715518844,
+   "agreeable": 7,
+   "frontier": 2
+  },
+  {
+   "index": 26,
+   "seed": 539284219,
+   "issues": 5,
+   "outcomes": 5880,
+   "rho": 0.3887522618751973,
+   "opposition": 0.3824828937158436,
+   "agreeable": 5211,
+   "frontier": 40
+  },
+  {
+   "index": 27,
+   "seed": 1005450404,
+   "issues": 3,
+   "outcomes": 24,
+   "rho": 0.5025132820010185,
+   "opposition": 0.5675794534993582,
+   "agreeable": 14,
+   "frontier": 10
+  },
+  {
+   "index": 28,
+   "seed": 4292035734,
+   "issues": 5,
+   "outcomes": 1890,
+   "rho": 0.102005903609097,
+   "opposition": 0.15173302254178128,
+   "agreeable": 1482,
+   "frontier": 16
+  },
+  {
+   "index": 29,
+   "seed": 1380594361,
+   "issues": 2,
+   "outcomes": 8,
+   "rho": 0.2930939041543752,
+   "opposition": 0.1551738100852833,
+   "agreeable": 4,
+   "frontier": 2
+  },
+  {
+   "index": 30,
+   "seed": 1925497310,
+   "issues": 4,
+   "outcomes": 280,
+   "rho": 0.33179904404096305,
+   "opposition": 0.28128867634428095,
+   "agreeable": 230,
+   "frontier": 7
+  },
+  {
+   "index": 31,
+   "seed": 3248028098,
+   "issues": 2,
+   "outcomes": 25,
+   "rho": 0.28437921591103077,
+   "opposition": 0.18933076176418276,
+   "agreeable": 21,
+   "frontier": 4
+  },
+  {
+   "index": 32,
+   "seed": 949229882,
+   "issues": 3,
+   "outcomes": 36,
+   "rho": 0.10173506569117308,
+   "opposition": 0.2895981572410169,
+   "agreeable": 25,
+   "frontier": 4
+  },
+  {
+   "index": 33,
+   "seed": 2570787240,
+   "issues": 4,
+   "outcomes": 48,
+   "rho": 0.4048898632172495,
+   "opposition": 0.3254211819717018,
+   "agreeable": 30,
+   "frontier": 8
+  },
+  {
+   "index": 34,
+   "seed": 3810531885,
+   "issues": 4,
+   "outcomes": 150,
+   "rho": 0.56788444169797,
+   "opposition": 0.5258288987079174,
+   "agreeable": 72,
+   "frontier": 17
+  },
+  {
+   "index": 35,
+   "seed": 819471119,
+   "issues": 4,
+   "outcomes": 84,
+   "rho": 0.5996345903258771,
+   "opposition": 0.5911912308652437,
+   "agreeable": 69,
+   "frontier": 14
+  },
+  {
+   "index": 36,
+   "seed": 3013769818,
+   "issues": 5,
+   "outcomes": 7350,
+   "rho": 0.15490113012492657,
+   "opposition": 0.09951024477593151,
+   "agreeable": 5617,
+   "frontier": 11
+  },
+  {
+   "index": 37,
+   "seed": 3028054441,
+   "issues": 4,
+   "outcomes": 280,
+   "rho": 0.18402666901238263,
+   "opposition": 0.24817345846307606,
+   "agreeable": 231,
+   "frontier": 23
+  },
+  {
+   "index": 38,
+   "seed": 477745224,
+   "issues": 5,
+   "outcomes": 3024,
+   "rho": 0.5541111023630947,
+   "opposition": 0.6291434895606344,
+   "agreeable": 1996,
+   "frontier": 110
+  },
+  {
+   "index": 39,
+   "seed": 2716993840,
+   "issues": 4,
+   "outcomes": 288,
+   "rho": 0.13947344617918134,
+   "opposition": 0.19719852399548343,
+   "agreeable": 237,
+   "frontier": 10
+  },
+  {
+   "index": 40,
+   "seed": 2654487698,
+   "issues": 4,
+   "outcomes": 360,
+   "rho": 0.07451055967248976,
+   "opposition": 0.19165152563044008,
+   "agreeable": 202,
+   "frontier": 6
+  },
+  {
+   "index": 41,
+   "seed": 191968358,
+   "issues": 3,
+   "outcomes": 294,
+   "rho": 0.11146375583484769,
+   "opposition": 0.060438880812166314,
+   "agreeable": 230,
+   "frontier": 6
+  },
+  {
+   "index": 42,
+   "seed": 3017003819,
+   "issues": 3,
+   "outcomes": 45,
+   "rho": 0.0672711543738842,
+   "opposition": 0.21087328742126654,
+   "agreeable": 38,
+   "frontier": 5
+  },
+  {
+   "index": 43,
+   "seed": 4226881210,
+   "issues": 2,
+   "outcomes": 14,
+   "rho": 0.012206409126520157,
+   "opposition": 0.09708757330906506,
+   "agreeable": 12,
+   "frontier": 3
+  },
+  {
+   "index": 44,
+   "seed": 71583079,
+   "issues": 5,
+   "outcomes": 720,
+   "rho": 0.062497061444446445,
+   "opposition": 0.22348683135738245,
+   "agreeable": 453,
+   "frontier": 4
+  },
+  {
+   "index": 45,
+   "seed": 1230147582,
+   "issues": 4,
+   "outcomes": 216,
+   "rho": 0.17531589069403708,
+   "opposition": 0.3106740887134092,
+   "agreeable": 210,
+   "frontier": 11
+  },
+  {
+   "index": 46,
+   "seed": 1190376263,
+   "issues": 3,
+   "outcomes": 84,
+   "rho": 0.8912602909840643,
+   "opposition": 0.6688590692131906,
+   "agreeable": 67,
+   "frontier": 42
+  },
+  {
+   "index": 47,
+   "seed": 3367750359,
+   "issues": 5,
+   "outcomes": 80,
+   "rho": 0.9771413172129542,
+   "opposition": 0.7716650289132213,
+   "agreeable": 4,
+   "frontier": 68
+  },
+  {
+   "index": 48,
+   "seed": 494170928,
+   "issues": 3,
+   "outcomes": 70,
+   "rho": 0.9658121627289802,
+   "opposition": 0.6956260520195577,
+   "agreeable": 62,
+   "frontier": 44
+  },
+  {
+   "index": 49,
+   "seed": 905760942,
+   "issues": 2,
+   "outcomes": 24,
+   "rho": 0.724136566510424,
+   "opposition": 0.551296985709214,
+   "agreeable": 17,
+   "frontier": 11
+  },
+  {
+   "index": 50,
+   "seed": 74695373,
+   "issues": 5,
+   "outcomes": 900,
+   "rho": 0.5366224944591522,
+   "opposition": 0.5500798561103213,
+   "agreeable": 759,
+   "frontier": 81
+  },
+  {
+   "index": 51,
+   "seed": 859827758,
+   "issues": 3,
+   "outcomes": 24,
+   "rho": 0.29267483623698354,
+   "opposition": 0.04212379095411212,
+   "agreeable": 12,
+   "frontier": 4
+  },
+  {
+   "index": 52,
+   "seed": 1857895756,
+   "issues": 5,
+   "outcomes": 360,
+   "rho": 0.39015222270973027,
+   "opposition": 0.42185745674878905,
+   "agreeable": 205,
+   "frontier": 26
+  },
+  {
+   "index": 53,
+   "seed": 3676004016,
+   "issues": 2,
+   "outcomes": 30,
+   "rho": 0.11599276936613023,
+   "opposition": 0.20855755242038693,
+   "agreeable": 16,
+   "frontier": 6
+  },
+  {
+   "index": 54,
+   "seed": 187905403,
+   "issues": 2,
+   "outcomes": 24,
+   "rho": 0.6109865757171065,
+   "opposition": 0.6386875675959498,
+   "agreeable": 17,
+   "frontier": 12
+  },
+  {
+   "index": 55,
+   "seed": 2567178292,
+   "issues": 5,
+   "outcomes": 216,
+   "rho": 0.022870817221701145,
+   "opposition": 0.29286763033887453,
+   "agreeable": 195,
+   "frontier": 8
+  },
+  {
+   "index": 56,
+   "seed": 1493513140,
+   "issues": 2,
+   "outcomes": 12,
+   "rho": 0.2400451097637415,
+   "opposition": 0.7031118295566205,
+   "agreeable": 4,
+   "frontier": 6
+  },
+  {
+   "index": 57,
+   "seed": 3498907182,
+   "issues": 4,
+   "outcomes": 280,
+   "rho": 0.5653335333336145,
+   "opposition": 0.5704335292810455,
+   "agreeable": 226,
+   "frontier": 22
+  },
+  {
+   "index": 58,
+   "seed": 1635904266,
+   "issues": 2,
+   "outcomes": 8,
+   "rho": 0.8899004489649087,
+   "opposition": 0.9197382041886142,
+   "agreeable": 0,
+   "frontier": 8
+  },
+  {
+   "index": 59,
+   "seed": 3934271508,
+   "issues": 2,
+   "outcomes": 21,
+   "rho": 0.906544913770631,
+   "opposition": 0.8317838882693263,
+   "agreeable": 10,
+   "frontier": 21
+  }
+ ],
+ "summary": [
+  {
+   "id": "boulware",
+   "label": "Boulware",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.756419838261188,
+    "ci95": 0.014042843997393419
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.644932338944028,
+    "ci95": 0.01623525884920334
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.4099281386911484,
+    "ci95": 0.023362045250583788
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.8589715109370014,
+    "ci95": 0.013060185724450899
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.011903626803088518,
+    "ci95": 0.002736106257194754
+   },
+   "round": {
+    "n": 765,
+    "mean": 74.94771241830065,
+    "ci95": 1.3925434430093708
+   }
+  },
+  {
+   "id": "linear",
+   "label": "Linear",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.6313998489113504,
+    "ci95": 0.015264743672329422
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.7877278481550971,
+    "ci95": 0.01456523500277735
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.407102466355389,
+    "ci95": 0.022391615624768945
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.8383175002655713,
+    "ci95": 0.012165173037912803
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.007731948202955973,
+    "ci95": 0.0019512751188071813
+   },
+   "round": {
+    "n": 765,
+    "mean": 53.326797385620914,
+    "ci95": 1.8371543378180601
+   }
+  },
+  {
+   "id": "conceder",
+   "label": "Conceder",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.5799108084096816,
+    "ci95": 0.015654643436956352
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.8317778812001957,
+    "ci95": 0.013704466643757648
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.3923142993952216,
+    "ci95": 0.021994066154968128
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.7804674645748441,
+    "ci95": 0.01498353682127823
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.009025880574942304,
+    "ci95": 0.0022846350990589894
+   },
+   "round": {
+    "n": 765,
+    "mean": 44.27058823529412,
+    "ci95": 2.0326700823878148
+   }
+  },
+  {
+   "id": "tit-for-tat",
+   "label": "Tit-for-tat",
+   "sessions": 780,
+   "agreementRate": 0.9512820512820512,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.6876633780767267,
+    "ci95": 0.01505194154002808
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.6881676700007997,
+    "ci95": 0.015639645990932354
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.3757922563910576,
+    "ci95": 0.025895717002379325
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.8428082024689411,
+    "ci95": 0.016041170036979174
+   },
+   "paretoDistance": {
+    "n": 742,
+    "mean": 0.017989236329611157,
+    "ci95": 0.003798179841958453
+   },
+   "round": {
+    "n": 742,
+    "mean": 61.629380053908356,
+    "ci95": 2.249953406686576
+   }
+  },
+  {
+   "id": "frequency",
+   "label": "Frequency learner",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.7537945059091069,
+    "ci95": 0.013945060039691114
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.6558638574686833,
+    "ci95": 0.016458245200392678
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.4171914901808982,
+    "ci95": 0.023296672332757708
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.8710579727718722,
+    "ci95": 0.012495212005368591
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.005841632206397932,
+    "ci95": 0.0017188740448577792
+   },
+   "round": {
+    "n": 765,
+    "mean": 74.61176470588235,
+    "ci95": 1.3841489481940252
+   }
+  },
+  {
+   "id": "bayesian",
+   "label": "Bayesian learner",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.754201282731924,
+    "ci95": 0.0139785726556253
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.653638111771814,
+    "ci95": 0.016400800172846924
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.4155750230391286,
+    "ci95": 0.023285694855795173
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.8676505095324678,
+    "ci95": 0.012416102402824687
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.00673230256897983,
+    "ci95": 0.0019229668315424592
+   },
+   "round": {
+    "n": 765,
+    "mean": 74.55555555555556,
+    "ci95": 1.3941543694430332
+   }
+  },
+  {
+   "id": "oracle",
+   "label": "Oracle (reference)",
+   "sessions": 780,
+   "agreementRate": 0.9807692307692307,
+   "ownUtility": {
+    "n": 840,
+    "mean": 0.7566081938554007,
+    "ci95": 0.013883027245171715
+   },
+   "othersUtility": {
+    "n": 720,
+    "mean": 0.6587857589256998,
+    "ci95": 0.016278655351694708
+   },
+   "socialWelfare": {
+    "n": 780,
+    "mean": 1.4229187554679974,
+    "ci95": 0.02301659616319011
+   },
+   "nashRatio": {
+    "n": 767,
+    "mean": 0.882722043738409,
+    "ci95": 0.011845461719179823
+   },
+   "paretoDistance": {
+    "n": 765,
+    "mean": 0.0024737899746934515,
+    "ci95": 0.0015651058050022502
+   },
+   "round": {
+    "n": 765,
+    "mean": 74.01830065359478,
+    "ci95": 1.3955983099830132
+   }
+  }
+ ],
+ "matrix": [
+  {
+   "row": "boulware",
+   "column": "boulware",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7109650164314131,
+   "nashRatio": 0.9133529091997561
+  },
+  {
+   "row": "boulware",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8471378772656969,
+   "nashRatio": 0.7863741194122895
+  },
+  {
+   "row": "boulware",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8742827039097245,
+   "nashRatio": 0.6973265192044982
+  },
+  {
+   "row": "boulware",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6830028933640171,
+   "nashRatio": 0.8568348791315062
+  },
+  {
+   "row": "boulware",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7229403888427097,
+   "nashRatio": 0.9233007119859331
+  },
+  {
+   "row": "boulware",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7233457527261851,
+   "nashRatio": 0.9182099609264903
+  },
+  {
+   "row": "boulware",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7332642352885581,
+   "nashRatio": 0.9445921758299107
+  },
+  {
+   "row": "linear",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5464825677984534,
+   "nashRatio": 0.7863741194122895
+  },
+  {
+   "row": "linear",
+   "column": "linear",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7171866683728556,
+   "nashRatio": 0.9300095331796309
+  },
+  {
+   "row": "linear",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7831234638886747,
+   "nashRatio": 0.9002185737779487
+  },
+  {
+   "row": "linear",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.7048008354397324,
+   "nashRatio": 0.8747907926846168
+  },
+  {
+   "row": "linear",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.553159314781873,
+   "nashRatio": 0.797223413015965
+  },
+  {
+   "row": "linear",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5558937649370334,
+   "nashRatio": 0.8079696848061416
+  },
+  {
+   "row": "linear",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5591523271608344,
+   "nashRatio": 0.8174824014394391
+  },
+  {
+   "row": "conceder",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.4978549693200677,
+   "nashRatio": 0.6973265192044982
+  },
+  {
+   "row": "conceder",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.6432341444287085,
+   "nashRatio": 0.9002185737779487
+  },
+  {
+   "row": "conceder",
+   "column": "conceder",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7177069400398886,
+   "nashRatio": 0.9338111449711399
+  },
+  {
+   "row": "conceder",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6804951871330318,
+   "nashRatio": 0.859669241725006
+  },
+  {
+   "row": "conceder",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5049418875275772,
+   "nashRatio": 0.7112363150230205
+  },
+  {
+   "row": "conceder",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5048011856648255,
+   "nashRatio": 0.7104854996433051
+  },
+  {
+   "row": "conceder",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.5103413447536672,
+   "nashRatio": 0.7271967978771404
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.7032008963598281,
+   "nashRatio": 0.8568348791315062
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6881829222176623,
+   "nashRatio": 0.8747907926846168
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.7034384478811686,
+   "nashRatio": 0.859669241725006
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "tit-for-tat",
+   "sessions": 60,
+   "agreementRate": 0.7666666666666667,
+   "rowUtility": 0.6058437973491713,
+   "nashRatio": 0.5609709430892812
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.7118281771414867,
+   "nashRatio": 0.8734788842424501
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.70346736569636,
+   "nashRatio": 0.856898119974046
+  },
+  {
+   "row": "tit-for-tat",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6976820398914181,
+   "nashRatio": 0.8760959267458466
+  },
+  {
+   "row": "frequency",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7072150212423339,
+   "nashRatio": 0.9233007119859331
+  },
+  {
+   "row": "frequency",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.846368092268479,
+   "nashRatio": 0.797223413015965
+  },
+  {
+   "row": "frequency",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.876205812714534,
+   "nashRatio": 0.7112363150230205
+  },
+  {
+   "row": "frequency",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6834455673126177,
+   "nashRatio": 0.8734788842424501
+  },
+  {
+   "row": "frequency",
+   "column": "frequency",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7212744716930559,
+   "nashRatio": 0.9434195285680852
+  },
+  {
+   "row": "frequency",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7171021830513393,
+   "nashRatio": 0.9345499544764222
+  },
+  {
+   "row": "frequency",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7249503930813831,
+   "nashRatio": 0.9503777799893348
+  },
+  {
+   "row": "bayesian",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7056363599732631,
+   "nashRatio": 0.9182099609264903
+  },
+  {
+   "row": "bayesian",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8500308649274555,
+   "nashRatio": 0.8079696848061416
+  },
+  {
+   "row": "bayesian",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8773037316125937,
+   "nashRatio": 0.7104854996433051
+  },
+  {
+   "row": "bayesian",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6802787909399549,
+   "nashRatio": 0.856898119974046
+  },
+  {
+   "row": "bayesian",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7207213915808374,
+   "nashRatio": 0.9345499544764222
+  },
+  {
+   "row": "bayesian",
+   "column": "bayesian",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.718113626711022,
+   "nashRatio": 0.9308766563235343
+  },
+  {
+   "row": "bayesian",
+   "column": "oracle",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.727324213378337,
+   "nashRatio": 0.9461767639728631
+  },
+  {
+   "row": "oracle",
+   "column": "boulware",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7092042189702235,
+   "nashRatio": 0.9445921758299107
+  },
+  {
+   "row": "oracle",
+   "column": "linear",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8514131878225724,
+   "nashRatio": 0.8174824014394391
+  },
+  {
+   "row": "oracle",
+   "column": "conceder",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.8763131271944751,
+   "nashRatio": 0.7271967978771404
+  },
+  {
+   "row": "oracle",
+   "column": "tit-for-tat",
+   "sessions": 120,
+   "agreementRate": 0.9666666666666667,
+   "rowUtility": 0.6969827458154326,
+   "nashRatio": 0.8760959267458466
+  },
+  {
+   "row": "oracle",
+   "column": "frequency",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7215919849376167,
+   "nashRatio": 0.9503777799893348
+  },
+  {
+   "row": "oracle",
+   "column": "bayesian",
+   "sessions": 120,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7172184185551421,
+   "nashRatio": 0.9461767639728631
+  },
+  {
+   "row": "oracle",
+   "column": "oracle",
+   "sessions": 60,
+   "agreementRate": 0.9833333333333333,
+   "rowUtility": 0.7235336736923315,
+   "nashRatio": 0.951542876890237
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-25T16:54:45.683Z",
+ "command": "npm run experiments",
+ "quick": false,
+ "seed": 20261225,
+ "node": "v24.21.0",
+ "platform": "win32 10.0.26300 x64",
+ "cpu": "AMD Ryzen 9 7900X 12-Core Processor",
+ "logicalCpus": 24,
+ "totalMemoryGB": 63,
+ "timings": {
+  "E1": {
+   "ms": 2029,
+   "sessions": 2940
+  },
+  "E2": {
+   "ms": 3350,
+   "sessions": 5760
+  },
+  "E3": {
+   "ms": 871,
+   "sessions": 240
+  },
+  "E4": {
+   "ms": 6703,
+   "sessions": 2240
+  }
+ },
+ "sha256": {
+  "e1-tournament.json": "a2da2b019eceec082e94f9f0558d957d28fc51df3114270a7472c4cc310be94c",
+  "e1-sessions.csv": "f3d9dc2c648e0ee47cebd51873bbf20969eca11549b8ca2e29cbb33bd3072102",
+  "e2-models.json": "427a7d1fa94d427026d221b05eb098aafced4c30f3cc88f2a9918884589bacde",
+  "e3-accuracy.json": "3e4abae77eeadb0cad43d0bf1ff7f227ca53e5c2dadbc9719560ea209f10c41a",
+  "e4-multilateral.json": "fb1d620dd6353eb11c8960c73948fcf8e3ae4756275214940775e6a7d25a118a",
+  "e5-opposition.json": "a5ea18c64f9f3dcdbca126a836e5aa7a074b4dcf76b9df2de83646e7da0e18f0"
+ }
+}
