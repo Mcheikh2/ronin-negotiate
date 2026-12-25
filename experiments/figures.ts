@@ -52,9 +52,12 @@ export function figEntrants(summary: readonly EntrantSummary[], caption: string)
     parts.push(circle(x, y, 3.6, reference ? "#ffffff" : INK, INK, 1.2));
     if (!labelled) return;
     const lx = bars ? Math.max(x + 8, sx(fr, s.ownUtility.mean + (Number.isFinite(s.ownUtility.ci95) ? s.ownUtility.ci95 : 0)) + 5) : x + 8;
-    let ly = bars ? y - 5 : y + 4;
+    const ly0 = bars ? y - 5 : y + 4;
+    let ly = ly0;
     while (placed.some(([px, py]) => Math.abs(px - lx) < 110 && Math.abs(py - ly) < 14)) ly += 14;
     placed.push([lx, ly]);
+    // A label pushed away from its point gets a fine leader line back to it.
+    if (ly !== ly0) parts.push(line(x + 3, y + 2, lx - 2, ly - 4, GREY, 0.6));
     parts.push(text(lx, ly, s.label, { size: 12, italic: reference, halo: true }));
   };
 

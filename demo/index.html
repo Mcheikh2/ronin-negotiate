@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ronin Negotiate · offers in outcome space</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/demo/app.js"></script>
+</head>
+<body>
+<header class="running-head">
+  <span>Ronin Negotiate <span class="quiet">· experiment E04</span></span>
+  <span>Bargaining in outcome space</span>
+</header>
+
+<main>
+  <section class="spread" id="session">
+    <div class="text-col">
+      <p class="kicker">§ 1</p>
+      <h1>Offers in outcome space</h1>
+      <p class="lead">Two agents with private, additive utility functions take turns: each may offer, accept the
+        offer on the table, or walk away, until one accepts or the deadline passes. The domain and both utility
+        functions are generated from a seed; no person or language model takes part.</p>
+      <figure class="figure">
+        <canvas id="space" role="img" aria-label="Outcome space with the offers of both agents"></canvas>
+        <figcaption><span class="fig-no">Figure 1.</span> <span id="space-caption"></span></figcaption>
+      </figure>
+    </div>
+
+    <aside class="margin" aria-label="Session settings and results">
+      <h2>The session</h2>
+      <form id="controls" autocomplete="off">
+        <fieldset>
+          <legend>Agents</legend>
+          <label class="agent agent-a"><span>A <span class="quiet">opens</span></span>
+            <select name="a" aria-label="Strategy of agent A"></select></label>
+          <label class="agent agent-b"><span>B</span>
+            <select name="b" aria-label="Strategy of agent B"></select></label>
+        </fieldset>
+        <fieldset>
+          <legend>Domain and protocol</legend>
+          <label><span>seed</span><input name="seed" type="number" min="0" max="999999" step="1" inputmode="numeric"></label>
+          <label><span>issues</span><input name="issues" type="number" min="2" max="6" step="1"></label>
+          <label><span>values per issue, up to</span><input name="values" type="number" min="2" max="7" step="1"></label>
+          <label><span>deadline, rounds</span><input name="rounds" type="number" min="5" max="400" step="1"></label>
+          <label class="wide"><span>conflict <i>ρ</i> = <output id="rho-value" for="rho">0.50</output></span>
+            <input id="rho" name="rho" type="range" min="0" max="1" step="0.05"></label>
+        </fieldset>
+        <div class="buttons">
+          <button type="submit">Negotiate</button>
+          <button type="button" id="another">Next seed</button>
+        </div>
+      </form>
+
+      <div class="replay" aria-label="Replay">
+        <h3>Replay</h3>
+        <input id="scrub" type="range" min="0" max="1" step="1" aria-label="Moves shown">
+        <div class="replay-row">
+          <button type="button" id="back" aria-label="One move back">‹</button>
+          <button type="button" id="play">Play</button>
+          <button type="button" id="forward" aria-label="One move forward">›</button>
+          <span id="turn-label" class="quiet"></span>
+        </div>
+        <p id="last-move" class="note"></p>
+      </div>
+
+      <table class="booktabs" aria-describedby="table-caption">
+        <caption id="table-caption"><span class="fig-no">Table 1.</span> Result of the session.</caption>
+        <tbody id="metrics-body"></tbody>
+      </table>
+      <p id="domain-facts" class="note"></p>
+    </aside>
+  </section>
+
+  <section class="spread" id="dynamics">
+    <div class="text-col">
+      <figure class="figure">
+        <canvas id="dance" role="img" aria-label="Utility of each offer over the rounds, for A and for B"></canvas>
+        <figcaption><span class="fig-no">Figure 2.</span> The negotiation dance: every offer valued by A (left) and
+          by B (right), round by round. Dashed: each agent's reservation value.</figcaption>
+      </figure>
+      <figure class="figure">
+        <canvas id="beliefs" role="img" aria-label="What the learning agent believes about its opponent"></canvas>
+        <figcaption><span class="fig-no">Figure 3.</span> <span id="beliefs-caption"></span></figcaption>
+      </figure>
+    </div>
+    <aside class="margin notes">
+      <h2>Notes</h2>
+      <p><b>Protocol.</b> Stacked alternating offers (Aydoğan et al. 2017), which for two parties is
+        Rubinstein's alternating-offers model with a deadline. Without agreement each agent gets its
+        reservation value, the point <i>d</i>.</p>
+      <p><b>Boulware, Linear, Conceder.</b> Time-dependent tactics of Faratin, Sierra and Jennings (1998): the
+        demanded utility falls from 1 to the reservation value as 1 − <i>t</i><sup>1/<i>e</i></sup>, with
+        <i>e</i> = 0.2, 1 and 2. Each offers a random outcome from a narrow band above its demand.</p>
+      <p><b>Tit-for-tat.</b> Returns, in its own utility, each concession or retreat of the other side.</p>
+      <p><b>Learners.</b> Boulware's demand, but from the band they offer what their opponent model rates best
+        for the other side: a frequency model, or a Bayesian model after Hindriks and Tykhonov (2008).
+        The <i>oracle</i> knows the other side's real utility: a reference, not an agent.</p>
+      <p><b>Acceptance.</b> Every agent accepts an offer worth at least its own next offer (AC<sub>next</sub>),
+        and on its last turn anything above its reservation value.</p>
+      <p class="quiet">Keys: ← and → step through the moves, space plays. The address bar keeps the
+        settings, so a view can be linked.</p>
+    </aside>
+  </section>
+
+  <section class="results" id="results">
+    <p class="kicker">§ 2</p>
+    <h1>Measured results</h1>
+    <p class="lead">Tournaments over generated domains, from <code>npm run experiments</code> with fixed seeds.
+      Method, seeds, machine and every table are in <code>docs/RESULTS.md</code>; these figures are drawn from
+      those measurements, not from this page.</p>
+    <div class="plates">
+      <figure class="figure plate"><img src="figures/fig1-strategies.svg" alt="Mean utility of each strategy against its opponents' mean utility" width="780" height="500"></figure>
+      <figure class="figure plate"><img src="figures/fig2-models.svg" alt="Nash ratio and distance to the Pareto frontier by choice of offer" width="720" height="300"></figure>
+      <figure class="figure plate"><img src="figures/fig3-accuracy.svg" alt="Correlation of the opponent models with the real utility over time" width="800" height="300"></figure>
+      <figure class="figure plate"><img src="figures/fig4-opposition.svg" alt="Agreement rate, Nash ratio and round against opposition" width="720" height="300"></figure>
+    </div>
+  </section>
+
+  <footer class="references">
+    <h2>References</h2>
+    <ol>
+      <li>Rubinstein, A. (1982). Perfect equilibrium in a bargaining model. <i>Econometrica</i> 50(1), 97–109.</li>
+      <li>Faratin, P., Sierra, C. and Jennings, N. R. (1998). Negotiation decision functions for autonomous agents. <i>Robotics and Autonomous Systems</i> 24(3–4), 159–182.</li>
+      <li>Hindriks, K. and Tykhonov, D. (2008). Opponent modelling in automated multi-issue negotiation using Bayesian learning. <i>AAMAS 2008</i>, 331–338.</li>
+      <li>Baarslag, T., Hindriks, K., Hendrikx, M., Dirkzwager, A. and Jonker, C. (2014). Decoupling negotiating agents to explore the space of negotiation strategies. In <i>Novel Insights in Agent-based Complex Automated Negotiation</i>, Springer.</li>
+      <li>Baarslag, T., Hindriks, K. and Jonker, C. (2014). Effective acceptance conditions in automated negotiation. <i>Decision Support Systems</i> 60, 68–77.</li>
+      <li>Baarslag, T., Hendrikx, M., Hindriks, K. and Jonker, C. (2016). Learning about the opponent in automated bilateral negotiation: a comprehensive survey of opponent modeling techniques. <i>Autonomous Agents and Multi-Agent Systems</i>, doi:10.1007/s10458-015-9309-1.</li>
+      <li>Aydoğan, R., Festen, D., Hindriks, K. and Jonker, C. (2017). Alternating offers protocols for multilateral negotiation. In <i>Modern Approaches to Agent-based Complex Automated Negotiation</i>, Springer, 153–167.</li>
+    </ol>
+    <p class="quiet">Ronin Negotiate is open source under the Apache License 2.0. Typeface: STIX Two Text (SIL Open Font License 1.1).</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,211 @@
+/* Ronin Negotiate demo: a page of a game-theory textbook. White paper, black serif type,
+   hairline rules, ochre and slate for the two agents, black for agreements. */
+
+:root {
+  --ink: #111111;
+  --grey: #767676;
+  --rule: #111111;
+  --hair: #d4d4d4;
+  --ochre: #b07a1e;
+  --slate: #4f6272;
+  --paper: #ffffff;
+  --serif: "STIX Two Text", "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); color: var(--ink); }
+
+body {
+  margin: 0;
+  font: 17px/1.45 var(--serif);
+  font-variant-numeric: lining-nums;
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.running-head {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px 32px 8px;
+  border-bottom: 1px solid var(--rule);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 32px 64px; }
+
+.quiet { color: var(--grey); }
+
+.spread {
+  display: grid;
+  grid-template-columns: 600px minmax(0, 1fr);
+  column-gap: 56px;
+  padding-top: 30px;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+}
+
+h1 {
+  margin: 2px 0 10px;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2, h3, legend {
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+}
+
+h2 { margin: 0 0 10px; font-size: 19px; border-bottom: 1px solid var(--rule); padding-bottom: 4px; }
+h3 { margin: 22px 0 6px; font-size: 16px; }
+
+.lead { margin: 0 0 18px; font-style: italic; max-width: 600px; }
+
+.figure { margin: 0 0 26px; }
+.figure canvas, .figure img { display: block; max-width: 100%; height: auto; }
+figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.42; max-width: 560px; }
+.fig-no { font-variant-caps: all-small-caps; letter-spacing: 0.06em; font-weight: 600; }
+
+/* ---------------------------------------------------------------- the margin column */
+
+.margin { padding-top: 54px; font-size: 15.5px; }
+
+fieldset { margin: 0 0 14px; padding: 0; border: 0; }
+legend { padding: 0; margin-bottom: 4px; font-size: 15px; color: var(--grey); }
+
+#controls label {
+  display: grid;
+  grid-template-columns: 1fr 140px;
+  align-items: baseline;
+  gap: 12px;
+  padding: 3px 0;
+}
+#controls label.wide { grid-template-columns: 1fr 160px; }
+
+input, select, button { font: inherit; color: inherit; }
+
+input[type="number"], select {
+  width: 100%;
+  padding: 1px 2px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+select { appearance: none; padding-right: 16px; cursor: pointer; }
+.agent { position: relative; }
+.agent::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 10px;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--ink);
+  pointer-events: none;
+}
+.agent > span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.agent-a > span::before { background: var(--ochre); }
+.agent-b > span::before { background: var(--slate); }
+
+input[type="range"] {
+  appearance: none;
+  width: 100%;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track { height: 1px; background: var(--ink); }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 9px;
+  height: 15px;
+  margin-top: -7px;
+  background: var(--ink);
+  border: 0;
+}
+input[type="range"]::-moz-range-track { height: 1px; background: var(--ink); }
+input[type="range"]::-moz-range-thumb { width: 9px; height: 15px; background: var(--ink); border: 0; border-radius: 0; }
+
+button {
+  padding: 3px 14px 4px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  cursor: pointer;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.06em;
+  font-size: 16px;
+}
+button:hover { background: var(--ink); color: var(--paper); }
+button[type="submit"] { background: var(--ink); color: var(--paper); }
+button[type="submit"]:hover { background: var(--paper); color: var(--ink); }
+
+:focus-visible { outline: 1px dotted var(--ink); outline-offset: 3px; }
+
+.buttons { display: flex; gap: 10px; margin-top: 4px; }
+
+.replay-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.replay-row #back, .replay-row #forward { padding: 0 10px 2px; font-variant-caps: normal; font-size: 18px; line-height: 1.2; }
+#turn-label { margin-left: 6px; font-size: 14.5px; font-style: italic; }
+
+.note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.4; }
+#last-move { min-height: 2.8em; }
+
+/* Tables in the booktabs manner: a heavy top and bottom rule, no verticals. */
+table.booktabs {
+  width: 100%;
+  margin-top: 18px;
+  border-collapse: collapse;
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+table.booktabs caption { caption-side: top; text-align: left; padding-bottom: 6px; font-size: 14.5px; }
+table.booktabs th { text-align: left; font-weight: 400; padding: 3px 0; }
+table.booktabs td { text-align: right; padding: 3px 0; }
+table.booktabs tr:first-child th, table.booktabs tr:first-child td { padding-top: 6px; }
+table.booktabs tr:last-child th, table.booktabs tr:last-child td { padding-bottom: 6px; }
+
+.notes p { margin: 0 0 10px; font-size: 15px; line-height: 1.42; hyphens: auto; }
+.notes b { font-weight: 600; }
+
+/* ---------------------------------------------------------------- measured results */
+
+.results { border-top: 1px solid var(--rule); margin-top: 18px; padding-top: 30px; }
+.results .lead { max-width: 760px; }
+.plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px; justify-items: start; }
+.plate { margin: 0; }
+.plate img, .plate svg { display: block; max-width: min(100%, 820px); height: auto; }
+code { font-family: var(--serif); font-style: italic; }
+
+.references { margin-top: 30px; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 14.5px; }
+.references ol { margin: 0 0 12px; padding-left: 22px; columns: 2; column-gap: 48px; }
+.references li { margin-bottom: 6px; break-inside: avoid; }
+
+@media (max-width: 1100px) {
+  .spread { grid-template-columns: minmax(0, 1fr); }
+  .margin { padding-top: 0; }
+  .references ol { columns: 1; }
+}
