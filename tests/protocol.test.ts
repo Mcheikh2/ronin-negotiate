@@ -111,6 +111,40 @@ describe("SAOP", () => {
     }
   });
 
+  it("reports hostile actions and throws as errors too, and reads an action only once (review)", () => {
+    const cyclic: Record<string, unknown> = { type: "dance" };
+    cyclic.self = cyclic;
+    const cases: Array<[Agent, RegExp]> = [
+      [scripted([{ type: 1n } as unknown as Action]), /unknown action/],
+      [scripted([cyclic as unknown as Action]), /unknown action: an object that cannot be shown/],
+      [scripted([{ get type(): string { throw new Error("getter"); } } as unknown as Action]), /cannot be read: getter/],
+      [scripted([() => { throw Object.create(null); }]), /act failed: \{\}/],
+      [scripted([() => { throw { toJSON(): never { throw new Error("no"); } }; }]), /act failed: an object that cannot be shown/],
+      [scripted([null as unknown as Action]), /unknown action: null/],
+    ];
+    for (const [agent, pattern] of cases) {
+      const r = runSession({ utilities: sc2.utilities, agents: [agent, scripted([{ type: "accept" }])], deadlineRounds: 3, seed: 1 });
+      assert.equal(r.endedBy, "error");
+      assert.match(r.error?.message ?? "", pattern);
+    }
+    // A getter that would show the check a valid outcome and the session an invalid one: the
+    // protocol reads it once, and that value (3) is what is agreed.
+    let reads = 0;
+    const flipping = { type: "offer", get outcome(): number { return reads++ === 0 ? 3 : 1e9; } } as unknown as Action;
+    const r = runSession({ utilities: sc2.utilities, agents: [scripted([flipping]), scripted([{ type: "accept" }])], deadlineRounds: 3, seed: 1 });
+    assert.equal(r.endedBy, "agreement");
+    assert.equal(r.agreement, 3);
+    assert.equal(reads, 1);
+  });
+
+  it("lets the other parties observe a frozen copy of each action", () => {
+    const seen: ObservedAction[] = [];
+    const watcher: Agent = { name: "w", init() {}, observe: (e) => void seen.push(e), act: () => ({ type: "end" }) };
+    runSession({ utilities: sc2.utilities, agents: [scripted([{ type: "offer", outcome: 2 }]), watcher], deadlineRounds: 2, seed: 1 });
+    assert.deepEqual(seen[0]?.action, { type: "offer", outcome: 2 });
+    assert.ok(Object.isFrozen(seen[0]?.action));
+  });
+
   it("gives each party only the other parties' actions, in order", () => {
     const log0 = { seen: [] as ObservedAction[], states: [] as TurnState[] };
     const log1 = { seen: [] as ObservedAction[], states: [] as TurnState[] };
@@ -149,6 +183,9 @@ describe("SAOP", () => {
     assert.throws(() => runSession({ utilities: sc2.utilities, agents, deadlineRounds: 1e9, seed: 1 }), RangeError);
     assert.throws(() => runSession({ utilities: sc2.utilities, agents: [agents[0]!], deadlineRounds: 3, seed: 1 }), RangeError);
     assert.throws(() => runSession({ utilities: [sc2.utilities[0]!, sc3.utilities[0]!], agents, deadlineRounds: 3, seed: 1 }), /share one domain/);
+    for (const stopAfterTurns of [-1, 2.5, Number.NaN]) {
+      assert.throws(() => runSession({ utilities: sc2.utilities, agents, deadlineRounds: 3, seed: 1, stopAfterTurns }), /stopAfterTurns/);
+    }
   });
 });
 

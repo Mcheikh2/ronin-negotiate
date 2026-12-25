@@ -109,8 +109,21 @@ export interface SessionOptions {
 /** Hard ceiling on rounds, so a typo cannot start a session of a billion turns. */
 export const MAX_DEADLINE_ROUNDS = 100_000;
 
-function describe(err: unknown): string {
-  return err instanceof Error ? err.message : String(err);
+/**
+ * Describes anything an agent returned or threw, and never throws itself: agents are trusted code,
+ * but a BigInt, a cyclic object, a throwing getter or an object without `toString` must still end
+ * the session as an error, not crash the caller (found in review, see VERIFICATION.md).
+ */
+function describe(value: unknown): string {
+  try {
+    if (value instanceof Error) return String(value.message);
+    if (value === null || (typeof value !== "object" && typeof value !== "function")) return String(value);
+    const json = JSON.stringify(value);
+    if (json !== undefined) return json.length > 200 ? `${json.slice(0, 200)}…` : json;
+  } catch {
+    // Fall through to a description that cannot fail.
+  }
+  return typeof value === "function" ? "a function" : "an object that cannot be shown";
 }
 
 /** Runs one negotiation session to its end and returns the full trace. */
@@ -127,6 +140,9 @@ export function runSession(options: SessionOptions): SessionResult {
 
   const totalTurns = deadlineRounds * n;
   const stopAfter = options.stopAfterTurns ?? totalTurns;
+  if (!Number.isInteger(stopAfter) || stopAfter < 0) {
+    throw new RangeError(`stopAfterTurns must be a non-negative integer, got ${stopAfter}`);
+  }
   const timeOf = (turn: number): number => (totalTurns === 1 ? 1 : turn / (totalTurns - 1));
   const trace: TraceEntry[] = [];
   const reservations = utilities.map((u) => u.reservation);
@@ -183,33 +199,47 @@ export function runSession(options: SessionOptions): SessionResult {
       currentOfferBy: currentBy,
       currentOfferTurn: currentTurn,
     };
-    let action: Action;
+    let returned: unknown;
     try {
-      action = (agents[party] as Agent).act(state);
+      returned = (agents[party] as Agent).act(state);
     } catch (err) {
       return finish("error", turn + 1, null, { party, message: `act failed: ${describe(err)}` });
     }
+    // Read the returned action exactly once, so that a getter cannot show the checks one value and
+    // the session another; the other parties observe a frozen copy of what was checked.
+    let type: unknown;
+    let offered: unknown;
+    try {
+      type = (returned as { readonly type?: unknown } | null | undefined)?.type;
+      if (type === "offer") offered = (returned as { readonly outcome?: unknown }).outcome;
+    } catch (err) {
+      return finish("error", turn + 1, null, { party, message: `returned an action that cannot be read: ${describe(err)}` });
+    }
 
+    let action: Action;
     let entry: TraceEntry;
-    if (action?.type === "offer") {
-      if (!isOutcome(domain, action.outcome)) {
-        return finish("error", turn + 1, null, { party, message: `offered a value that is not an outcome: ${String(action.outcome)}` });
+    if (type === "offer") {
+      if (!isOutcome(domain, offered)) {
+        return finish("error", turn + 1, null, { party, message: `offered a value that is not an outcome: ${describe(offered)}` });
       }
-      current = action.outcome;
+      action = Object.freeze({ type: "offer", outcome: offered });
+      current = offered;
       currentBy = party;
       currentTurn = turn;
       accepts = 0;
-      entry = { turn, round: state.round, time, party, type: "offer", outcome: action.outcome };
-    } else if (action?.type === "accept") {
+      entry = { turn, round: state.round, time, party, type: "offer", outcome: offered };
+    } else if (type === "accept") {
       if (current === null) {
         return finish("error", turn + 1, null, { party, message: "accepted when no offer was on the table" });
       }
+      action = Object.freeze({ type: "accept" });
       accepts++;
       entry = { turn, round: state.round, time, party, type: "accept", outcome: current };
-    } else if (action?.type === "end") {
+    } else if (type === "end") {
+      action = Object.freeze({ type: "end" });
       entry = { turn, round: state.round, time, party, type: "end", outcome: null };
     } else {
-      return finish("error", turn + 1, null, { party, message: `returned an unknown action: ${JSON.stringify(action)}` });
+      return finish("error", turn + 1, null, { party, message: `returned an unknown action: ${describe(returned)}` });
     }
 
     trace.push(entry);
